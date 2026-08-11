@@ -1,0 +1,42 @@
+{
+  "_note": "MajhaLabh scheme content — students. The filename must match every scheme's `category` in this file. Schema: content/README.md. Verification status: content/COVERAGE.md.",
+  "schemes": [
+    {
+      "id": "mahadbt_scholarship",
+      "category": "students",
+      "chipColor": "blue",
+      "status": "active",
+      "lastVerified": null,
+      "short": { "en": "Post-Matric Scholarship", "mr": "मॅट्रिकोत्तर शिष्यवृत्ती" },
+      "name": { "en": "MahaDBT Post-Matric Scholarship", "mr": "महाडीबीटी मॅट्रिकोत्तर शिष्यवृत्ती" },
+      "summary": {
+        "en": "Tuition, exam fees and maintenance allowance for reserved-category students after class 10.",
+        "mr": "दहावीनंतर राखीव प्रवर्गातील विद्यार्थ्यांना शिक्षण शुल्क, परीक्षा शुल्क व निर्वाह भत्ता."
+      },
+      "benefitType": "recurring",
+      "benefit": { "en": "Fees + maintenance (varies by course)", "mr": "शुल्क + निर्वाह भत्ता (अभ्यासक्रमानुसार बदलतो)" },
+      "annualValueINR": 25000,
+      "annualValueIsEstimate": true,
+      "applicationDeadline": null,
+      "applicationMode": "online",
+      "documentsRequired": ["incomeCertificate", "casteCertificate", "collegeDocuments"],
+      "applySteps": {
+        "en": ["Register on the MahaDBT portal with your details", "Upload income, caste and college documents", "Submit before the deadline and note your application ID"],
+        "mr": ["महाडीबीटी पोर्टलवर नोंदणी करा", "उत्पन्न, जात व महाविद्यालयाची कागदपत्रं अपलोड करा", "मुदतीपूर्वी अर्ज करा व अर्ज क्रमांक जपून ठेवा"]
+      },
+      "eligibility": {
+        "occupation": ["student"],
+        "socialCategory": ["obc", "scst", "vjnt"],
+        "incomeBand": ["below21k", "21kTo2_5L", "2_5LTo8L"]
+      },
+      "department": { "en": "Social Justice / Higher Education Depts, Govt. of Maharashtra", "mr": "सामाजिक न्याय / उच्च शिक्षण विभाग, महाराष्ट्र शासन" },
+      "helpline": null,
+      "officialUrl": "https://mahadbt.maharashtra.gov.in",
+      "sourceNote": {
+        "en": "Indicative figures from the app's first content build — the amount varies by course, so confirm on mahadbt.maharashtra.gov.in.",
+        "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — रक्कम अभ्यासक्रमानुसार बदलते, mahadbt.maharashtra.gov.in वर खात्री करा."
+      },
+      "tags": ["education", "scholarship", "students", "estimate"]
+    }
+  ]
+}

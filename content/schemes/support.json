@@ -1,0 +1,41 @@
+{
+  "_note": "MajhaLabh scheme content — support (income support for people without another earner). The filename must match every scheme's `category` in this file. Schema: content/README.md. Verification status: content/COVERAGE.md.",
+  "schemes": [
+    {
+      "id": "sanjay_gandhi_niradhar",
+      "category": "support",
+      "chipColor": "coral",
+      "status": "active",
+      "lastVerified": null,
+      "short": { "en": "Niradhar Anudan Yojana", "mr": "निराधार अनुदान योजना" },
+      "name": { "en": "Sanjay Gandhi Niradhar Anudan Yojana", "mr": "संजय गांधी निराधार अनुदान योजना" },
+      "summary": {
+        "en": "Monthly pension for destitute and single women, widows and others without support.",
+        "mr": "निराधार व एकल महिला, विधवा आणि आधार नसलेल्यांना दर महिना निवृत्ती वेतन."
+      },
+      "benefitType": "recurring",
+      "benefit": { "en": "₹1,500 every month", "mr": "दर महिना ₹१,५००" },
+      "annualValueINR": 18000,
+      "applicationDeadline": null,
+      "applicationMode": "offline",
+      "documentsRequired": ["incomeCertificate", "ageProof", "bankAccount"],
+      "applySteps": {
+        "en": ["Get an income certificate and age proof", "Fill the form at your Tehsil / Setu centre", "Submit with bank details and track approval"],
+        "mr": ["उत्पन्न दाखला व वयाचा पुरावा मिळवा", "तहसील / सेतू केंद्रावर अर्ज भरा", "बँक तपशिलासह अर्ज द्या व मंजुरी तपासा"]
+      },
+      "eligibility": {
+        "ageBand": ["18to20", "21to40", "41to64"],
+        "incomeBand": ["below21k"],
+        "situations": ["widow"]
+      },
+      "department": { "en": "Special Assistance, Govt. of Maharashtra", "mr": "विशेष सहाय्य, महाराष्ट्र शासन" },
+      "helpline": null,
+      "officialUrl": "https://aaplesarkar.mahaonline.gov.in",
+      "sourceNote": {
+        "en": "Indicative figures from the app's first content build — confirm on aaplesarkar.mahaonline.gov.in.",
+        "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — aaplesarkar.mahaonline.gov.in वर खात्री करा."
+      },
+      "tags": ["cash", "monthly", "pension", "widow"]
+    }
+  ]
+}

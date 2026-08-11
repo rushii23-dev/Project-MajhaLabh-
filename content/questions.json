@@ -1,0 +1,153 @@
+{
+  "_note": "MajhaLabh onboarding. Each answer sets one field on the user profile, which the eligibility engine reads. All text is bilingual (en / mr). Optional \"step\": \"details\" asks the question on the Your Details form instead of one-at-a-time in the question flow — use it for facts a person knows without thinking, and for anything with too many options to page through. Default is \"onboarding\".",
+  "questions": [
+    {
+      "id": "district",
+      "field": "district",
+      "type": "single",
+      "step": "details",
+      "en": "Which district do you live in?",
+      "mr": "तुम्ही कोणत्या जिल्ह्यात राहता?",
+      "options": [
+        { "value": "ahilyanagar", "en": "Ahilyanagar (Ahmednagar)", "mr": "अहिल्यानगर (अहमदनगर)" },
+        { "value": "akola", "en": "Akola", "mr": "अकोला" },
+        { "value": "amravati", "en": "Amravati", "mr": "अमरावती" },
+        { "value": "beed", "en": "Beed", "mr": "बीड" },
+        { "value": "bhandara", "en": "Bhandara", "mr": "भंडारा" },
+        { "value": "buldhana", "en": "Buldhana", "mr": "बुलढाणा" },
+        { "value": "chandrapur", "en": "Chandrapur", "mr": "चंद्रपूर" },
+        { "value": "chhatrapatiSambhajinagar", "en": "Chhatrapati Sambhajinagar (Aurangabad)", "mr": "छत्रपती संभाजीनगर (औरंगाबाद)" },
+        { "value": "dharashiv", "en": "Dharashiv (Osmanabad)", "mr": "धाराशिव (उस्मानाबाद)" },
+        { "value": "dhule", "en": "Dhule", "mr": "धुळे" },
+        { "value": "gadchiroli", "en": "Gadchiroli", "mr": "गडचिरोली" },
+        { "value": "gondia", "en": "Gondia", "mr": "गोंदिया" },
+        { "value": "hingoli", "en": "Hingoli", "mr": "हिंगोली" },
+        { "value": "jalgaon", "en": "Jalgaon", "mr": "जळगाव" },
+        { "value": "jalna", "en": "Jalna", "mr": "जालना" },
+        { "value": "kolhapur", "en": "Kolhapur", "mr": "कोल्हापूर" },
+        { "value": "latur", "en": "Latur", "mr": "लातूर" },
+        { "value": "mumbaiCity", "en": "Mumbai City", "mr": "मुंबई शहर" },
+        { "value": "mumbaiSuburban", "en": "Mumbai Suburban", "mr": "मुंबई उपनगर" },
+        { "value": "nagpur", "en": "Nagpur", "mr": "नागपूर" },
+        { "value": "nanded", "en": "Nanded", "mr": "नांदेड" },
+        { "value": "nandurbar", "en": "Nandurbar", "mr": "नंदुरबार" },
+        { "value": "nashik", "en": "Nashik", "mr": "नाशिक" },
+        { "value": "palghar", "en": "Palghar", "mr": "पालघर" },
+        { "value": "parbhani", "en": "Parbhani", "mr": "परभणी" },
+        { "value": "pune", "en": "Pune", "mr": "पुणे" },
+        { "value": "raigad", "en": "Raigad", "mr": "रायगड" },
+        { "value": "ratnagiri", "en": "Ratnagiri", "mr": "रत्नागिरी" },
+        { "value": "sangli", "en": "Sangli", "mr": "सांगली" },
+        { "value": "satara", "en": "Satara", "mr": "सातारा" },
+        { "value": "sindhudurg", "en": "Sindhudurg", "mr": "सिंधुदुर्ग" },
+        { "value": "solapur", "en": "Solapur", "mr": "सोलापूर" },
+        { "value": "thane", "en": "Thane", "mr": "ठाणे" },
+        { "value": "wardha", "en": "Wardha", "mr": "वर्धा" },
+        { "value": "washim", "en": "Washim", "mr": "वाशिम" },
+        { "value": "yavatmal", "en": "Yavatmal", "mr": "यवतमाळ" }
+      ]
+    },
+    {
+      "id": "area",
+      "field": "areaType",
+      "type": "single",
+      "step": "details",
+      "en": "Do you live in a village or a city?",
+      "mr": "तुम्ही गावात राहता की शहरात?",
+      "options": [
+        { "value": "rural", "en": "Village / rural area", "mr": "गाव / ग्रामीण भाग" },
+        { "value": "urban", "en": "City / town", "mr": "शहर / नगर" }
+      ]
+    },
+    {
+      "id": "age",
+      "field": "ageBand",
+      "type": "single",
+      "en": "What is your age?",
+      "mr": "तुमचं वय किती आहे?",
+      "options": [
+        { "value": "under18", "en": "Under 18", "mr": "१८ पेक्षा कमी" },
+        { "value": "18to20", "en": "18 – 20 years", "mr": "१८ – २० वर्षे" },
+        { "value": "21to40", "en": "21 – 40 years", "mr": "२१ – ४० वर्षे" },
+        { "value": "41to64", "en": "41 – 64 years", "mr": "४१ – ६४ वर्षे" },
+        { "value": "65plus", "en": "65 and above", "mr": "६५ आणि त्याहून अधिक" }
+      ]
+    },
+    {
+      "id": "gender",
+      "field": "gender",
+      "type": "single",
+      "en": "Your gender",
+      "mr": "तुमचं लिंग",
+      "options": [
+        { "value": "female", "en": "Female", "mr": "महिला" },
+        { "value": "male", "en": "Male", "mr": "पुरुष" },
+        { "value": "other", "en": "Other", "mr": "इतर" }
+      ]
+    },
+    {
+      "id": "income",
+      "field": "incomeBand",
+      "type": "single",
+      "en": "Your family's yearly income",
+      "mr": "तुमच्या कुटुंबाचं वार्षिक उत्पन्न",
+      "options": [
+        { "value": "below21k", "en": "Below ₹21,000", "mr": "₹२१,००० पेक्षा कमी" },
+        { "value": "21kTo2_5L", "en": "₹21,000 – ₹2.5 lakh", "mr": "₹२१,००० – ₹२.५ लाख" },
+        { "value": "2_5LTo8L", "en": "₹2.5 lakh – ₹8 lakh", "mr": "₹२.५ लाख – ₹८ लाख" },
+        { "value": "above8L", "en": "Above ₹8 lakh", "mr": "₹८ लाखांहून अधिक" }
+      ]
+    },
+    {
+      "id": "category",
+      "field": "socialCategory",
+      "type": "single",
+      "en": "Your social category",
+      "mr": "तुमचा सामाजिक प्रवर्ग",
+      "options": [
+        { "value": "open", "en": "General / Open", "mr": "खुला" },
+        { "value": "obc", "en": "OBC / SBC", "mr": "ओबीसी / एसबीसी" },
+        { "value": "scst", "en": "SC / ST", "mr": "अनुसूचित जाती / जमाती" },
+        { "value": "vjnt", "en": "VJNT / NT", "mr": "विमुक्त जाती / भटक्या जमाती" }
+      ]
+    },
+    {
+      "id": "occupation",
+      "field": "occupation",
+      "type": "single",
+      "en": "What describes you best?",
+      "mr": "तुमचं वर्णन सर्वात योग्य काय आहे?",
+      "options": [
+        { "value": "student", "en": "Student", "mr": "विद्यार्थी" },
+        { "value": "farmer", "en": "Farmer", "mr": "शेतकरी" },
+        { "value": "homemaker", "en": "Homemaker", "mr": "गृहिणी" },
+        { "value": "working", "en": "Working / self-employed", "mr": "नोकरी / स्वयंरोजगार" },
+        { "value": "notWorking", "en": "Not working", "mr": "काम करत नाही" }
+      ]
+    },
+    {
+      "id": "land",
+      "field": "ownsFarmLand",
+      "type": "single",
+      "en": "Does your family own farming land?",
+      "mr": "तुमच्या कुटुंबाकडे शेतजमीन आहे का?",
+      "options": [
+        { "value": "yes", "en": "Yes", "mr": "हो" },
+        { "value": "no", "en": "No", "mr": "नाही" }
+      ]
+    },
+    {
+      "id": "situation",
+      "field": "situations",
+      "type": "multi",
+      "en": "Do any of these apply to you? (choose all that fit)",
+      "mr": "यापैकी काही तुम्हाला लागू आहे का? (जे लागू ते सर्व निवडा)",
+      "options": [
+        { "value": "widow", "en": "Widow / single woman", "mr": "विधवा / एकल महिला" },
+        { "value": "disability", "en": "Person with a disability", "mr": "दिव्यांग व्यक्ती" },
+        { "value": "kacchaHouse", "en": "No house / kaccha (mud) house", "mr": "घर नाही / कच्चे घर" },
+        { "value": "none", "en": "None of these", "mr": "यापैकी काही नाही" }
+      ]
+    }
+  ]
+}

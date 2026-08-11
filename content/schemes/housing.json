@@ -1,0 +1,40 @@
+{
+  "_note": "MajhaLabh scheme content — housing. The filename must match every scheme's `category` in this file. Schema: content/README.md. Verification status: content/COVERAGE.md.",
+  "schemes": [
+    {
+      "id": "awas_yojana",
+      "category": "housing",
+      "chipColor": "blue",
+      "status": "active",
+      "lastVerified": null,
+      "short": { "en": "Housing Yojana", "mr": "आवास योजना" },
+      "name": { "en": "PMAY-G / Ramai & Shabari Awas Yojana", "mr": "पीएमएवाय-जी / रमाई व शबरी आवास योजना" },
+      "summary": {
+        "en": "One-time grant to build a pucca house for homeless or kaccha-house families.",
+        "mr": "बेघर किंवा कच्चे घर असलेल्या कुटुंबांना पक्कं घर बांधण्यासाठी एकवेळ अनुदान."
+      },
+      "benefitType": "oneTime",
+      "benefit": { "en": "Around ₹1.2 lakh+ to build a house", "mr": "घर बांधण्यासाठी सुमारे ₹१.२ लाख+" },
+      "oneTimeValueINR": 120000,
+      "applicationDeadline": null,
+      "applicationMode": "offline",
+      "documentsRequired": ["aadhaar", "incomeCertificate", "houseProof"],
+      "applySteps": {
+        "en": ["Ask your Gram Panchayat / ward office if your name is on the list", "Submit Aadhaar, income and land / house proof", "Track sanction and installment release"],
+        "mr": ["तुमचं नाव यादीत आहे का ते ग्रामपंचायत / प्रभाग कार्यालयात विचारा", "आधार, उत्पन्न व जागा / घराचा पुरावा द्या", "मंजुरी व हप्ते तपासा"]
+      },
+      "eligibility": {
+        "incomeBand": ["below21k", "21kTo2_5L"],
+        "situations": ["kacchaHouse"]
+      },
+      "department": { "en": "Rural Development / Social Justice, Govt. of Maharashtra", "mr": "ग्रामविकास / सामाजिक न्याय, महाराष्ट्र शासन" },
+      "helpline": null,
+      "officialUrl": "https://pmayg.nic.in",
+      "sourceNote": {
+        "en": "Indicative figures from the app's first content build — the grant differs between PMAY-G, Ramai and Shabari, so confirm on pmayg.nic.in and with your Gram Panchayat.",
+        "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — पीएमएवाय-जी, रमाई व शबरीमध्ये अनुदान वेगळं आहे, pmayg.nic.in व ग्रामपंचायतीत खात्री करा."
+      },
+      "tags": ["housing", "oneTime", "rural"]
+    }
+  ]
+}

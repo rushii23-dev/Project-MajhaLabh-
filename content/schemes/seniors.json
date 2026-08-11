@@ -1,0 +1,40 @@
+{
+  "_note": "MajhaLabh scheme content — seniors. The filename must match every scheme's `category` in this file. Schema: content/README.md. Verification status: content/COVERAGE.md.",
+  "schemes": [
+    {
+      "id": "shravanbal_pension",
+      "category": "seniors",
+      "chipColor": "sage",
+      "status": "active",
+      "lastVerified": null,
+      "short": { "en": "Shravanbal Pension", "mr": "श्रावणबाळ निवृत्ती वेतन" },
+      "name": { "en": "Shravanbal Seva Rajya Nivrutti Vetan Yojana", "mr": "श्रावणबाळ सेवा राज्य निवृत्ती वेतन योजना" },
+      "summary": {
+        "en": "Monthly old-age pension for senior citizens from low-income families.",
+        "mr": "कमी उत्पन्न कुटुंबातील ज्येष्ठ नागरिकांना दर महिना वृद्धापकाळ निवृत्ती वेतन."
+      },
+      "benefitType": "recurring",
+      "benefit": { "en": "₹1,500 every month", "mr": "दर महिना ₹१,५००" },
+      "annualValueINR": 18000,
+      "applicationDeadline": null,
+      "applicationMode": "offline",
+      "documentsRequired": ["ageProof", "incomeCertificate", "bankAccount"],
+      "applySteps": {
+        "en": ["Get age proof and an income certificate", "Apply at your Tehsil / Setu centre", "Link your bank account and track approval"],
+        "mr": ["वयाचा पुरावा व उत्पन्न दाखला मिळवा", "तहसील / सेतू केंद्रावर अर्ज करा", "बँक खातं जोडा व मंजुरी तपासा"]
+      },
+      "eligibility": {
+        "ageBand": ["65plus"],
+        "incomeBand": ["below21k"]
+      },
+      "department": { "en": "Special Assistance, Govt. of Maharashtra", "mr": "विशेष सहाय्य, महाराष्ट्र शासन" },
+      "helpline": null,
+      "officialUrl": "https://aaplesarkar.mahaonline.gov.in",
+      "sourceNote": {
+        "en": "Indicative figures from the app's first content build — confirm on aaplesarkar.mahaonline.gov.in.",
+        "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — aaplesarkar.mahaonline.gov.in वर खात्री करा."
+      },
+      "tags": ["cash", "monthly", "pension", "seniors"]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "_note": "MajhaLabh scheme content — women. The filename must match every scheme's `category` in this file. Schema: content/README.md. Verification status: content/COVERAGE.md.",
+  "schemes": [
+    {
+      "id": "ladki_bahin",
+      "category": "women",
+      "chipColor": "coral",
+      "status": "active",
+      "lastVerified": null,
+      "short": { "en": "Ladki Bahin Yojana", "mr": "लाडकी बहीण योजना" },
+      "name": { "en": "Mukhyamantri Majhi Ladki Bahin Yojana", "mr": "मुख्यमंत्री माझी लाडकी बहीण योजना" },
+      "summary": {
+        "en": "Monthly cash support paid directly to eligible women's bank accounts.",
+        "mr": "पात्र महिलांच्या बँक खात्यात दर महिना थेट रोख मदत."
+      },
+      "benefitType": "recurring",
+      "benefit": { "en": "₹1,500 every month", "mr": "दर महिना ₹१,५००" },
+      "annualValueINR": 18000,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": ["aadhaar", "bankAccount"],
+      "applySteps": {
+        "en": ["Keep Aadhaar and a bank account (linked to Aadhaar) ready", "Apply on the Nari Shakti Doot app or at a Setu / Anganwadi centre", "Track your installment status in the app"],
+        "mr": ["आधार व आधारशी जोडलेलं बँक खातं तयार ठेवा", "नारी शक्ती दूत अ‍ॅप किंवा सेतू / अंगणवाडी केंद्रावर अर्ज करा", "अ‍ॅपमध्ये हप्त्याची स्थिती तपासा"]
+      },
+      "eligibility": {
+        "gender": ["female"],
+        "ageBand": ["21to40", "41to64"],
+        "incomeBand": ["below21k", "21kTo2_5L"]
+      },
+      "department": { "en": "Women & Child Development Dept, Govt. of Maharashtra", "mr": "महिला व बालविकास विभाग, महाराष्ट्र शासन" },
+      "helpline": null,
+      "officialUrl": "https://ladakibahin.maharashtra.gov.in",
+      "sourceNote": {
+        "en": "Indicative figures from the app's first content build — confirm on ladakibahin.maharashtra.gov.in.",
+        "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — ladakibahin.maharashtra.gov.in वर खात्री करा."
+      },
+      "tags": ["cash", "monthly", "women"]
+    }
+  ]
+}
