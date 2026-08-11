@@ -1,0 +1,40 @@
+{
+  "_note": "MajhaLabh scheme content — farmers. The filename must match every scheme's `category` in this file. Schema: content/README.md. Verification status: content/COVERAGE.md.",
+  "schemes": [
+    {
+      "id": "pm_kisan_namo",
+      "category": "farmers",
+      "chipColor": "sage",
+      "status": "active",
+      "lastVerified": null,
+      "short": { "en": "Kisan Samman Nidhi", "mr": "किसान सन्मान निधी" },
+      "name": { "en": "PM-Kisan & Namo Shetkari Mahasanman Nidhi", "mr": "पीएम-किसान व नमो शेतकरी महासन्मान निधी" },
+      "summary": {
+        "en": "Combined central and state income support paid to land-owning farmer families.",
+        "mr": "शेतजमीनधारक शेतकरी कुटुंबांना केंद्र व राज्याची एकत्रित उत्पन्न मदत."
+      },
+      "benefitType": "recurring",
+      "benefit": { "en": "₹12,000 per year (₹6,000 + ₹6,000)", "mr": "दरवर्षी ₹१२,००० (₹६,००० + ₹६,०००)" },
+      "annualValueINR": 12000,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": ["landRecord", "aadhaar", "bankAccount"],
+      "applySteps": {
+        "en": ["Keep your 7/12 land record and Aadhaar ready", "Register on the PM-Kisan portal or at a CSC", "Complete e-KYC to receive installments"],
+        "mr": ["तुमचा ७/१२ उतारा व आधार तयार ठेवा", "पीएम-किसान पोर्टल किंवा सीएससीवर नोंदणी करा", "हप्ते मिळण्यासाठी ई-केवायसी पूर्ण करा"]
+      },
+      "eligibility": {
+        "occupation": ["farmer"],
+        "ownsFarmLand": ["yes"]
+      },
+      "department": { "en": "Agriculture Dept, Govt. of India & Maharashtra", "mr": "कृषी विभाग, भारत व महाराष्ट्र शासन" },
+      "helpline": null,
+      "officialUrl": "https://pmkisan.gov.in",
+      "sourceNote": {
+        "en": "Indicative figures from the app's first content build — this combines a central and a state scheme, so confirm both on pmkisan.gov.in and the state portal.",
+        "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — यात केंद्र व राज्य अशा दोन योजना एकत्र आहेत, pmkisan.gov.in व राज्याच्या संकेतस्थळावर खात्री करा."
+      },
+      "tags": ["cash", "farmers", "land", "central"]
+    }
+  ]
+}

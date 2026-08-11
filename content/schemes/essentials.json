@@ -1,0 +1,74 @@
+{
+  "_note": "MajhaLabh scheme content — essentials (food, fuel and other in-kind basics). The filename must match every scheme's `category` in this file. Schema: content/README.md. Verification status: content/COVERAGE.md.",
+  "schemes": [
+    {
+      "id": "nfsa_ration",
+      "category": "essentials",
+      "chipColor": "blue",
+      "status": "active",
+      "lastVerified": null,
+      "short": { "en": "Ration (NFSA)", "mr": "शिधापत्रिका (एनएफएसए)" },
+      "name": { "en": "National Food Security Act — Ration", "mr": "राष्ट्रीय अन्न सुरक्षा कायदा — शिधा" },
+      "summary": {
+        "en": "Subsidised foodgrain every month through the public distribution system.",
+        "mr": "सार्वजनिक वितरण व्यवस्थेतून दर महिना अनुदानित धान्य."
+      },
+      "benefitType": "cover",
+      "benefit": { "en": "Subsidised grain each month", "mr": "दर महिना अनुदानित धान्य" },
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": ["aadhaar", "incomeCertificate"],
+      "applySteps": {
+        "en": ["Apply for a ration card on Aaple Sarkar or at the ration office", "Submit Aadhaar and income proof", "Collect grain from your fair-price shop with e-KYC"],
+        "mr": ["आपले सरकारवर किंवा रेशन कार्यालयात शिधापत्रिकेसाठी अर्ज करा", "आधार व उत्पन्नाचा पुरावा द्या", "ई-केवायसीसह रास्त भाव दुकानातून धान्य घ्या"]
+      },
+      "eligibility": {
+        "incomeBand": ["below21k", "21kTo2_5L"]
+      },
+      "department": { "en": "Food & Civil Supplies, Govt. of Maharashtra", "mr": "अन्न व नागरी पुरवठा, महाराष्ट्र शासन" },
+      "helpline": null,
+      "officialUrl": "https://mahafood.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app's first content build — entitlements depend on your ration card type, so confirm on mahafood.gov.in.",
+        "mr": "पहिल्या आवृत्तीतील अंदाजे माहिती — हक्क शिधापत्रिकेच्या प्रकारावर अवलंबून आहे, mahafood.gov.in वर खात्री करा."
+      },
+      "tags": ["food", "monthly", "in-kind"]
+    },
+    {
+      "id": "annapurna_lpg",
+      "category": "essentials",
+      "chipColor": "coral",
+      "status": "active",
+      "lastVerified": null,
+      "short": { "en": "Free gas cylinder", "mr": "मोफत गॅस सिलिंडर" },
+      "name": { "en": "Mukhyamantri Annapurna Yojana", "mr": "मुख्यमंत्री अन्नपूर्णा योजना" },
+      "summary": {
+        "en": "Free cooking-gas cylinders each year for eligible women's households.",
+        "mr": "पात्र महिलांच्या कुटुंबांना दरवर्षी मोफत स्वयंपाकाचे गॅस सिलिंडर."
+      },
+      "benefitType": "recurring",
+      "benefit": { "en": "3 free cylinders a year", "mr": "दरवर्षी ३ मोफत सिलिंडर" },
+      "annualValueINR": 2700,
+      "annualValueIsEstimate": true,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": ["aadhaar", "gasConnection"],
+      "applySteps": {
+        "en": ["Link your gas connection to your Aadhaar", "Confirm eligibility (Ladki Bahin or Ujjwala beneficiary)", "Cylinders are credited automatically at refill"],
+        "mr": ["तुमची गॅस जोडणी आधारशी जोडा", "पात्रता तपासा (लाडकी बहीण किंवा उज्ज्वला लाभार्थी)", "रिफिलवर सिलिंडर आपोआप जमा होतात"]
+      },
+      "eligibility": {
+        "gender": ["female"],
+        "incomeBand": ["below21k", "21kTo2_5L"]
+      },
+      "department": { "en": "Food & Civil Supplies, Govt. of Maharashtra", "mr": "अन्न व नागरी पुरवठा, महाराष्ट्र शासन" },
+      "helpline": null,
+      "officialUrl": "https://mahafood.gov.in",
+      "sourceNote": {
+        "en": "Indicative figures from the app's first content build — the yearly value tracks the cylinder price, so confirm on mahafood.gov.in.",
+        "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — वार्षिक रक्कम सिलिंडरच्या किमतीवर अवलंबून आहे, mahafood.gov.in वर खात्री करा."
+      },
+      "tags": ["fuel", "women", "in-kind", "estimate"]
+    }
+  ]
+}

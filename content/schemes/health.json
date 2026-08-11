@@ -1,0 +1,39 @@
+{
+  "_note": "MajhaLabh scheme content — health. The filename must match every scheme's `category` in this file. Schema: content/README.md. Verification status: content/COVERAGE.md.",
+  "schemes": [
+    {
+      "id": "ayushman_mjpjay",
+      "category": "health",
+      "chipColor": "sage",
+      "status": "active",
+      "lastVerified": null,
+      "short": { "en": "Ayushman Bharat", "mr": "आयुष्मान भारत" },
+      "name": { "en": "Ayushman Bharat PM-JAY & Mahatma Phule Jan Arogya Yojana", "mr": "आयुष्मान भारत पीएम-जेएवाय व महात्मा फुले जन आरोग्य योजना" },
+      "summary": {
+        "en": "Cashless hospital treatment cover for the whole family at empanelled hospitals.",
+        "mr": "संपूर्ण कुटुंबासाठी नोंदणीकृत रुग्णालयांत कॅशलेस उपचार संरक्षण."
+      },
+      "benefitType": "cover",
+      "benefit": { "en": "Up to ₹5 lakh cover per year", "mr": "दरवर्षी ₹५ लाखांपर्यंत संरक्षण" },
+      "coverValueINR": 500000,
+      "applicationDeadline": null,
+      "applicationMode": "offline",
+      "documentsRequired": ["rationCard", "aadhaar"],
+      "applySteps": {
+        "en": ["Check eligibility with your ration card / Aadhaar", "Get your Ayushman card made at a hospital or CSC", "Show the card at any empanelled hospital for cashless care"],
+        "mr": ["शिधापत्रिका / आधारद्वारे पात्रता तपासा", "रुग्णालय किंवा सीएससीमध्ये आयुष्मान कार्ड काढा", "कोणत्याही नोंदणीकृत रुग्णालयात कार्ड दाखवून कॅशलेस उपचार घ्या"]
+      },
+      "eligibility": {
+        "incomeBand": ["below21k", "21kTo2_5L"]
+      },
+      "department": { "en": "Public Health Dept, Govt. of Maharashtra", "mr": "सार्वजनिक आरोग्य विभाग, महाराष्ट्र शासन" },
+      "helpline": null,
+      "officialUrl": "https://www.jeevandayee.gov.in",
+      "sourceNote": {
+        "en": "Indicative figures from the app's first content build — confirm on jeevandayee.gov.in.",
+        "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — jeevandayee.gov.in वर खात्री करा."
+      },
+      "tags": ["health", "insurance", "family", "cashless"]
+    }
+  ]
+}

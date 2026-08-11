@@ -1,0 +1,102 @@
+{
+  "_note": "The papers schemes ask for. Schemes reference these by key in `documentsRequired`, so a user who ticks 'I have this' once has it counted for every scheme that needs it. The validator rejects a scheme that references a key not listed here.",
+  "_help": "`help` is written for someone who has never filled a government form. Say what the paper IS and where to get it — no jargon, no acronyms left unexplained.",
+  "documents": {
+    "aadhaar": {
+      "en": "Aadhaar card",
+      "mr": "आधार कार्ड",
+      "help": {
+        "en": "Your 12-digit identity card. Take the card itself — MajhaLabh never asks you for the number.",
+        "mr": "तुमचं १२ अंकी ओळखपत्र. कार्ड सोबत न्या — MajhaLabh तुमचा क्रमांक कधीच विचारत नाही."
+      }
+    },
+    "bankAccount": {
+      "en": "Bank passbook, linked to Aadhaar",
+      "mr": "बँक पासबुक, आधारशी जोडलेलं",
+      "help": {
+        "en": "The money is paid straight into your account, so the account must be in your own name and joined to your Aadhaar. Your bank branch will join them for free.",
+        "mr": "पैसे थेट तुमच्या खात्यात जमा होतात, त्यामुळे खातं तुमच्याच नावावर व आधारशी जोडलेलं हवं. बँकेच्या शाखेत हे मोफत जोडून मिळतं."
+      }
+    },
+    "incomeCertificate": {
+      "en": "Income certificate",
+      "mr": "उत्पन्नाचा दाखला",
+      "help": {
+        "en": "A paper from the Tehsil office stating what your family earns in a year. Apply for it at a Setu or Aaple Sarkar centre.",
+        "mr": "तुमच्या कुटुंबाचं वर्षाचं उत्पन्न किती आहे हे सांगणारा तहसील कार्यालयाचा कागद. सेतू किंवा आपले सरकार केंद्रावर अर्ज करा."
+      }
+    },
+    "casteCertificate": {
+      "en": "Caste certificate",
+      "mr": "जातीचा दाखला",
+      "help": {
+        "en": "A paper from the Tehsil office stating your caste. Needed only for schemes reserved for a category.",
+        "mr": "तुमची जात नोंदवणारा तहसील कार्यालयाचा कागद. फक्त राखीव प्रवर्गाच्या योजनांसाठी लागतो."
+      }
+    },
+    "domicileCertificate": {
+      "en": "Domicile certificate",
+      "mr": "अधिवास (डोमिसाइल) दाखला",
+      "help": {
+        "en": "A paper proving you have lived in Maharashtra long enough to count as a resident. Apply at a Setu or Aaple Sarkar centre.",
+        "mr": "तुम्ही महाराष्ट्रात पुरेशी वर्षं राहत आहात हे सिद्ध करणारा कागद. सेतू किंवा आपले सरकार केंद्रावर अर्ज करा."
+      }
+    },
+    "ageProof": {
+      "en": "Proof of your age",
+      "mr": "वयाचा पुरावा",
+      "help": {
+        "en": "A birth certificate, school leaving certificate, or the date of birth on your Aadhaar — any one of these.",
+        "mr": "जन्म दाखला, शाळा सोडल्याचा दाखला, किंवा आधारवरील जन्मतारीख — यापैकी कोणतंही एक."
+      }
+    },
+    "rationCard": {
+      "en": "Ration card",
+      "mr": "शिधापत्रिका",
+      "help": {
+        "en": "The card you use at the fair-price shop. Which type you hold (yellow, orange, white) decides some benefits.",
+        "mr": "रास्त भाव दुकानात वापरता ते कार्ड. तुमच्याकडे कोणतं आहे (पिवळं, केशरी, पांढरं) यावर काही लाभ ठरतात."
+      }
+    },
+    "landRecord": {
+      "en": "7/12 land record",
+      "mr": "७/१२ उतारा",
+      "help": {
+        "en": "The paper that names who owns a piece of farming land. Get it free online from the Maha Bhulekh site, or from the Talathi.",
+        "mr": "शेतजमीन कोणाच्या नावावर आहे हे सांगणारा कागद. महाभूलेख संकेतस्थळावरून मोफत, किंवा तलाठ्याकडून मिळतो."
+      }
+    },
+    "houseProof": {
+      "en": "Proof of your plot or current house",
+      "mr": "जागेचा किंवा सध्याच्या घराचा पुरावा",
+      "help": {
+        "en": "Anything showing the land or house is yours — a property card, a Gram Panchayat receipt, or an electricity bill in your name.",
+        "mr": "जागा किंवा घर तुमचं आहे हे दाखवणारं काहीही — मालमत्ता पत्रक, ग्रामपंचायतीची पावती, किंवा तुमच्या नावावरचं वीज बिल."
+      }
+    },
+    "disabilityCertificate": {
+      "en": "Disability certificate (40% or more)",
+      "mr": "दिव्यांग प्रमाणपत्र (४०% किंवा अधिक)",
+      "help": {
+        "en": "Issued by a government hospital board after an examination. Most disability schemes need it to say 40% or more.",
+        "mr": "सरकारी रुग्णालयाच्या मंडळाकडून तपासणीनंतर मिळतं. बहुतेक दिव्यांग योजनांसाठी ४०% किंवा अधिक नोंद असावी लागते."
+      }
+    },
+    "collegeDocuments": {
+      "en": "College admission and fee papers",
+      "mr": "महाविद्यालयाचे प्रवेश व शुल्क कागद",
+      "help": {
+        "en": "Your admission letter and the fee receipt from your college, plus your last marksheet.",
+        "mr": "तुमच्या महाविद्यालयाचं प्रवेशपत्र, शुल्काची पावती आणि मागील गुणपत्रक."
+      }
+    },
+    "gasConnection": {
+      "en": "Gas connection in your name, linked to Aadhaar",
+      "mr": "तुमच्या नावावरची, आधारशी जोडलेली गॅस जोडणी",
+      "help": {
+        "en": "The gas book or customer number from your distributor. Your gas agency will join it to your Aadhaar.",
+        "mr": "वितरकाकडून मिळालेलं गॅस बुक किंवा ग्राहक क्रमांक. गॅस एजन्सी ते आधारशी जोडून देते."
+      }
+    }
+  }
+}
