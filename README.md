@@ -108,7 +108,7 @@ Facts rot. A scheme verified two years ago quietly stops calling itself verified
 
 > **The rule the whole app is built on:**
 > *If we can't confirm it, we don't show it.*
-> A guess that sounds plausible is worse than a blank space — because someone will travel to a counter on it.
+> A guess that sounds plausiblee is worse than a blank space — because someone will travel to a counter on it.
 
 ---
 
