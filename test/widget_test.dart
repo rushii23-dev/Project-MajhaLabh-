@@ -90,6 +90,34 @@ void main() {
       expect(app.cashSchemes.map((s) => s.id), ['big', 'small']);
       expect(app.otherBenefits.length, 2);
     });
+
+    test('the three kinds of money are counted apart, never summed', () {
+      final app = stateWith([
+        schemeJson(id: 'pension', annualValueINR: 18000),
+        schemeJson(
+            id: 'house',
+            benefitType: 'oneTime',
+            annualValueINR: null,
+            oneTimeValueINR: 132000),
+        schemeJson(
+            id: 'ayushman',
+            benefitType: 'cover',
+            annualValueINR: null,
+            coverValueINR: 500000),
+      ]);
+      app.computeEligible();
+
+      expect(app.yearlyTotal, 18000,
+          reason: 'the headline is recurring cash and nothing else');
+      expect(app.oneTimeTotal, 132000);
+      expect(app.coverTotal, 500000);
+
+      // The bug this exists to prevent: a single figure of 650,000 that reads
+      // as income when ₹18,000 is what actually arrives in the bank.
+      expect(app.moneyBreakdown.map((r) => r.$2), [18000, 132000, 500000]);
+      expect(app.moneyBreakdown.map((r) => r.$1),
+          ['recurring', 'oneTime', 'cover']);
+    });
   });
 
   group('status', () {

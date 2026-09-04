@@ -5,6 +5,7 @@ import '../motion.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'detail_screen.dart';
+import 'home_shell.dart' show kNavInset;
 
 /// The shortlist. The thing a user comes back for: the four schemes they
 /// actually intend to chase, with what they are worth and where each one stands.
@@ -41,7 +42,7 @@ class SavedScreen extends StatelessWidget {
     ];
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, kNavInset),
       children: [
         Text(app.t('Saved', 'जतन केलेल्या'), style: AppText.title(context)),
         const SizedBox(height: 14),

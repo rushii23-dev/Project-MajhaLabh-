@@ -1,6 +1,6 @@
-// The whole app, booted for real, in both themes. Catches the things unit
-// tests miss: a screen still reaching for a compile-time colour, an overflow at
-// a large text scale, a route that no longer builds.
+// The whole app, booted for real. Catches the things unit tests miss: a screen
+// still reaching for a compile-time colour, an overflow at a large text scale,
+// a route that no longer builds.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,8 +32,7 @@ void main() {
     app.lang = 'mr';
   });
 
-  Future<void> boot(WidgetTester tester, ThemeMode mode) async {
-    app.themeMode = mode;
+  Future<void> boot(WidgetTester tester) async {
     await tester.pumpWidget(const MajhaLabhApp());
     await tester.pumpAndSettle();
   }
@@ -86,8 +85,14 @@ void main() {
     if (target.evaluate().isEmpty) {
       await tester.scrollUntilVisible(target, 120,
           scrollable: find.byType(Scrollable).first);
-      await tester.pumpAndSettle();
+    } else {
+      // Built is not the same as visible: a ListView builds past the bottom of
+      // the viewport, so an option can be findable and still un-tappable. Every
+      // tap scrolls first, or the test silently taps nothing and fails three
+      // assertions later on a screen it never reached.
+      await tester.ensureVisible(target);
     }
+    await tester.pumpAndSettle();
     await tester.tap(target);
     // A single-answer question advances itself after a short pause. That pause
     // is a Timer, and a Timer schedules no frame of its own, so pumpAndSettle
@@ -135,13 +140,23 @@ void main() {
           reason: 'a single-answer question must not ask for a second tap');
     }
     await tapOption(tester, 'None of these');
+    await tester.ensureVisible(find.text('See my schemes'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('See my schemes'));
+    // Deliberately not pumpAndSettle: the reveal runs a ~5s sequence and then
+    // hands over to the hub by itself, so settling here would scroll straight
+    // past the screen under test. Two short pumps land mid-sequence.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+  }
+
+  /// Lets the reveal finish and deliver the hub.
+  Future<void> reachHome(WidgetTester tester) async {
     await tester.pumpAndSettle();
   }
 
-  for (final mode in [ThemeMode.light, ThemeMode.dark]) {
-    testWidgets('boots straight into the story in $mode', (tester) async {
-      await boot(tester, mode);
+  testWidgets('boots straight into the story', (tester) async {
+      await boot(tester);
       // No language gate. It opens in Marathi on the first slide, with the
       // other language one tap away in the corner.
       expect(find.text('रमेश दोन एकर शेती करतो.'), findsOneWidget);
@@ -152,8 +167,8 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('intro → details → onboarding in $mode', (tester) async {
-      await boot(tester, mode);
+  testWidgets('intro → details → onboarding', (tester) async {
+      await boot(tester);
 
       // Already Marathi, without anyone having been asked. Switching to
       // English and back must leave the story running, not restart anything.
@@ -180,11 +195,10 @@ void main() {
       await fillDetails(tester, district: 'पुणे', area: 'गाव / ग्रामीण भाग');
       expect(find.text('तुमचं वय किती आहे?'), findsOneWidget);
       expect(tester.takeException(), isNull);
-    });
-  }
+  });
 
   testWidgets('the intro can be paged through to the end', (tester) async {
-    await boot(tester, ThemeMode.light);
+    await boot(tester);
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
 
@@ -209,33 +223,34 @@ void main() {
 
   testWidgets('answering everything reaches the reveal, then home',
       (tester) async {
-    await boot(tester, ThemeMode.light);
+    await boot(tester);
     await toOnboarding(tester, 'English');
     await answerEverything(tester);
 
-    expect(find.text('You could receive every year'), findsOneWidget);
+    expect(find.text('You may be entitled to'), findsOneWidget);
     expect(app.eligible, isNotEmpty);
 
-    await tester.tap(find.text('See my schemes'));
-    await tester.pumpAndSettle();
+    await reachHome(tester);
 
-    // The hub: greeting, total, and the bottom navigation.
-    expect(find.text('Namaskar'), findsOneWidget);
-    expect(find.text('Browse'), findsOneWidget);
+    // The hub: wordmark, the figure, and the bottom navigation.
+    expect(find.text('MajhaLabh'), findsOneWidget);
+    expect(find.text('Schemes'), findsOneWidget);
     expect(find.text('Saved'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
   testWidgets('a scheme detail answers the questions that matter',
       (tester) async {
-    await boot(tester, ThemeMode.light);
+    await boot(tester);
     await toOnboarding(tester, 'English');
     await answerEverything(tester);
-    await tester.tap(find.text('See my schemes'));
-    await tester.pumpAndSettle();
+    await reachHome(tester);
 
-    await tester.tap(find.text('Ladki Bahin Yojana').first);
-    await tester.pumpAndSettle();
+    // The entitlement card owns the top of the hub now — the total, the three
+    // kinds of money and the caveat — so the first scheme card starts below
+    // the fold on a test-sized screen.
+    await tapScrolled(
+        tester, find.text('Ladki Bahin Yojana'), find.text('MajhaLabh'));
 
     expect(find.text('Are you eligible?'), findsOneWidget);
     expect(find.text('You meet every condition.'), findsOneWidget);
@@ -256,29 +271,27 @@ void main() {
     expect(find.text('You have 1 of 2.'), findsOneWidget);
   });
 
-  testWidgets('settings offers Light, Dark and System, and switches theme',
+  testWidgets('settings offers language and the erase control — and no theme',
       (tester) async {
-    await boot(tester, ThemeMode.light);
+    await boot(tester);
     await toOnboarding(tester, 'English');
     await answerEverything(tester);
-    await tester.tap(find.text('See my schemes'));
-    await tester.pumpAndSettle();
+    await reachHome(tester);
 
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Light'), findsOneWidget);
-    expect(find.text('Dark'), findsOneWidget);
-    expect(find.text('Same as my phone'), findsOneWidget);
-
-    await tester.tap(find.text('Dark'));
-    await tester.pumpAndSettle();
-    expect(app.themeMode, ThemeMode.dark);
+    expect(find.text('Language'), findsOneWidget);
+    expect(find.text('English'), findsOneWidget);
+    // The app has one theme by design, so there is nothing here to pick.
+    expect(find.text('Appearance'), findsNothing);
+    expect(find.text('Dark'), findsNothing,
+        reason: 'dark mode was removed — no control may still offer it');
     expect(tester.takeException(), isNull);
 
     // And the erase control is reachable and says what it does.
     await tapScrolled(tester, find.text('Delete all my data'),
-        find.text('Appearance'));
+        find.text('Language'));
     expect(find.text('Delete everything?'), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
@@ -304,7 +317,7 @@ void main() {
           reason: '$screen broke at 200% text scale');
     }
 
-    await boot(tester, ThemeMode.light);
+    await boot(tester);
     expect(tester.takeException(), isNull,
         reason: 'the language screen broke at 200% text scale');
 

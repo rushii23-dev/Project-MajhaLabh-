@@ -5,8 +5,12 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'intro_screen.dart';
 import 'profile_screen.dart';
+import 'home_shell.dart' show kNavInset;
 
-/// Language, appearance, the household's profiles, and the erase control.
+/// Language, the household's profiles, and the erase control.
+///
+/// No appearance section: the app has one theme by design, so there is nothing
+/// here to choose between.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -14,7 +18,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, kNavInset),
       children: [
         Text(app.t('Settings', 'सेटिंग्ज'), style: AppText.title(context)),
         const SizedBox(height: 22),
@@ -33,30 +37,6 @@ class SettingsScreen extends StatelessWidget {
             sub: 'इंग्रजी',
             selected: app.lang == 'en',
             onTap: () => app.setLang('en'),
-          ),
-        ]),
-
-        const SizedBox(height: 26),
-        SectionLabel(app.t('Appearance', 'दिसणं')),
-        const SizedBox(height: 10),
-        _Card(children: [
-          _Choice(
-            label: app.t('Light', 'उजळ'),
-            icon: Icons.light_mode_outlined,
-            selected: app.themeMode == ThemeMode.light,
-            onTap: () => app.setThemeMode(ThemeMode.light),
-          ),
-          _Choice(
-            label: app.t('Dark', 'गडद'),
-            icon: Icons.dark_mode_outlined,
-            selected: app.themeMode == ThemeMode.dark,
-            onTap: () => app.setThemeMode(ThemeMode.dark),
-          ),
-          _Choice(
-            label: app.t('Same as my phone', 'फोनप्रमाणे'),
-            icon: Icons.phone_android_outlined,
-            selected: app.themeMode == ThemeMode.system,
-            onTap: () => app.setThemeMode(ThemeMode.system),
           ),
         ]),
 

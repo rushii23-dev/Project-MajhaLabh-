@@ -37,7 +37,6 @@ class AppState extends ChangeNotifier {
   final Store _store;
 
   String lang = 'mr';
-  ThemeMode themeMode = ThemeMode.system;
   bool hasSeenIntro = false;
 
   /// A phone in a household often serves the whole family, so there is always
@@ -195,11 +194,6 @@ class AppState extends ChangeNotifier {
     if (saved['hasSeenIntro'] is bool) {
       hasSeenIntro = saved['hasSeenIntro'] as bool;
     }
-    themeMode = switch (saved['themeMode']) {
-      'light' => ThemeMode.light,
-      'dark' => ThemeMode.dark,
-      _ => ThemeMode.system,
-    };
     final storedProfiles = (saved['profiles'] as List?) ?? const [];
     if (storedProfiles.isNotEmpty) {
       profiles.clear();
@@ -221,7 +215,6 @@ class AppState extends ChangeNotifier {
 
   Future<void> _persist() => _lastWrite = _store.write({
         'lang': lang,
-        'themeMode': themeMode.name,
         'hasSeenIntro': hasSeenIntro,
         'activeProfileId': activeProfileId,
         'profiles': profiles.map((p) => p.toJson()).toList(),
@@ -234,12 +227,6 @@ class AppState extends ChangeNotifier {
   }
 
   void toggleLang() => setLang(lang == 'mr' ? 'en' : 'mr');
-
-  void setThemeMode(ThemeMode mode) {
-    themeMode = mode;
-    _persist();
-    notifyListeners();
-  }
 
   void markIntroSeen() {
     if (hasSeenIntro) return;
@@ -296,7 +283,6 @@ class AppState extends ChangeNotifier {
     _seedFirstProfile();
     eligible = [];
     hasSeenIntro = false;
-    themeMode = ThemeMode.system;
     notifyListeners();
   }
 
@@ -464,9 +450,56 @@ class AppState extends ChangeNotifier {
       .where((s) => s.isRecurring)
       .fold(0, (sum, s) => sum + s.annualValue);
 
+  /// Grants that arrive once — a house, a marriage, a set of tools.
+  ///
+  /// Deliberately not folded into [yearlyTotal]: ₹1.32 lakh to build a house is
+  /// not an income, and a person who plans a year around it as though it were
+  /// has been misled by us rather than by the government.
+  int get oneTimeTotal =>
+      eligible.fold(0, (sum, s) => sum + s.oneTimeValue);
+
+  /// Insurance ceilings. The least like money of the three — it never arrives,
+  /// it only ever offsets a bill you would otherwise have paid. Adding ₹5 lakh
+  /// of Ayushman cover to a pension would inflate the one number this whole app
+  /// stakes its credibility on by an order of magnitude.
+  int get coverTotal => eligible.fold(0, (sum, s) => sum + s.coverValue);
+
+  /// The three kinds of money, in the order the design states them. Empty
+  /// entries are kept: "one-time grants — ₹0" is information, and a breakdown
+  /// whose rows come and go is a breakdown nobody learns to read.
+  List<(String key, int value)> get moneyBreakdown => [
+        ('recurring', yearlyTotal),
+        ('oneTime', oneTimeTotal),
+        ('cover', coverTotal),
+      ];
+
   List<Scheme> get cashSchemes => eligible.where((s) => s.isRecurring).toList();
   List<Scheme> get otherBenefits =>
       eligible.where((s) => !s.isRecurring).toList();
+
+  /// How many schemes sit in a category, counting the closed ones — the browse
+  /// header says "31 schemes" about what the category *contains*, which is the
+  /// number someone checks against what they heard on the radio.
+  int countInCategory(String category) =>
+      schemes.where((s) => s.category == category).length;
+
+  /// Every scheme, ranked for the All Schemes tab: still-open first, and inside
+  /// that the ones this person qualifies for, then by what they are worth.
+  ///
+  /// Partitioned rather than sorted on `isExpired` for the same reason as
+  /// [_openFirst] — `List.sort` is not stable, and content order is a choice
+  /// somebody made.
+  List<Scheme> ranked(Iterable<Scheme> list) {
+    int worth(Scheme s) =>
+        s.annualValue > 0 ? s.annualValue : s.oneTimeValue;
+    final open = list.where((s) => !isExpired(s)).toList()
+      ..sort((a, b) {
+        final ae = isEligible(a), be = isEligible(b);
+        if (ae != be) return ae ? -1 : 1;
+        return worth(b).compareTo(worth(a));
+      });
+    return [...open, ...list.where(isExpired)];
+  }
 
   // ---- browsing ----
 

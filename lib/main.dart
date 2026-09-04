@@ -16,16 +16,14 @@ class MajhaLabhApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Rebuilt on every AppState change so a theme or language switch takes
-    // effect at once.
+    // Rebuilt on every AppState change so a language switch takes effect at
+    // once.
     return AnimatedBuilder(
       animation: app,
       builder: (context, _) => MaterialApp(
         title: 'MajhaLabh',
         debugShowCheckedModeBanner: false,
-        theme: buildTheme(Brightness.light),
-        darkTheme: buildTheme(Brightness.dark),
-        themeMode: app.themeMode,
+        theme: buildTheme(),
         home: const _Bootstrap(),
       ),
     );
