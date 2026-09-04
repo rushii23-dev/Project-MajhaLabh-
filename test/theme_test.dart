@@ -1,6 +1,9 @@
-// Covers the theme refactor: that the palette actually reaches widgets through
-// the theme (rather than being baked in at compile time), and that dark mode is
-// a readable translation of the identity rather than an inversion of it.
+// Covers the theme: that the palette actually reaches widgets through the theme
+// rather than being baked in at compile time, and that every text pair in it is
+// legible in daylight.
+//
+// There is one palette. The app has no dark mode — it is read outdoors, and the
+// design is a single committed object rather than a scheme with a switch.
 
 import 'dart:math' as math;
 
@@ -24,103 +27,93 @@ double contrast(Color fg, Color bg) {
 
 void main() {
   group('palette plumbing', () {
-    testWidgets('a widget reads the palette of whichever theme wraps it',
-        (tester) async {
+    testWidgets('a widget reads the palette from the theme', (tester) async {
       late AppColorsExt seen;
-      Future<void> pump(Brightness b) async {
-        await tester.pumpWidget(MaterialApp(
-          theme: buildTheme(b),
-          home: Builder(builder: (context) {
-            seen = AppColors.of(context);
-            return const SizedBox();
-          }),
-        ));
-        // MaterialApp animates between themes, so a bare pump would catch the
-        // palette mid-lerp.
-        await tester.pumpAndSettle();
-      }
-
-      await pump(Brightness.light);
+      await tester.pumpWidget(MaterialApp(
+        theme: buildTheme(),
+        home: Builder(builder: (context) {
+          seen = AppColors.of(context);
+          return const SizedBox();
+        }),
+      ));
+      await tester.pumpAndSettle();
       expect(seen, AppColorsExt.light);
-
-      await pump(Brightness.dark);
-      expect(seen, AppColorsExt.dark,
-          reason: 'the palette did not follow the theme — something is still '
-              'reading a compile-time constant');
     });
 
     testWidgets('PillButton paints itself from the theme, not a constant',
         (tester) async {
-      Future<Color> fillOf(Brightness b) async {
-        await tester.pumpWidget(MaterialApp(
-          theme: buildTheme(b),
-          home: Scaffold(
-            body: PillButton(label: 'Go', onTap: () {}),
-          ),
-        ));
-        await tester.pumpAndSettle();
-        final material = tester.widget<Material>(
-            find.ancestor(of: find.text('Go'), matching: find.byType(Material)).first);
-        return material.color!;
-      }
-
-      expect(await fillOf(Brightness.light), AppColorsExt.light.fill);
-      expect(await fillOf(Brightness.dark), AppColorsExt.dark.fill);
+      await tester.pumpWidget(MaterialApp(
+        theme: buildTheme(),
+        home: Scaffold(body: PillButton(label: 'Go', onTap: () {})),
+      ));
+      await tester.pumpAndSettle();
+      final material = tester.widget<Material>(
+          find.ancestor(of: find.text('Go'), matching: find.byType(Material)).first);
+      expect(material.color, AppColorsExt.light.fill);
     });
 
     test('lerp covers every field', () {
-      // If someone adds a colour to the class and forgets it in lerp(), the
-      // result at t=1 will still hold the light value and this fails.
-      expect(AppColorsExt.light.lerp(AppColorsExt.dark, 1.0), AppColorsExt.dark);
-      expect(AppColorsExt.dark.lerp(AppColorsExt.light, 1.0), AppColorsExt.light);
-      expect(AppColorsExt.light.lerp(AppColorsExt.dark, 0.0), AppColorsExt.light);
+      // Flutter animates through the extension on any ThemeData change, so a
+      // colour added to the class and forgotten in lerp() would snap while the
+      // rest slid. Lerping onto a mutated copy catches that without needing a
+      // second palette to exist.
+      final other = AppColorsExt.light.copyWith(
+        screen: const Color(0xFF010203),
+        ink: const Color(0xFF040506),
+        warn: const Color(0xFF070809),
+        blueB: const Color(0xFF0A0B0C),
+      );
+      expect(AppColorsExt.light.lerp(other, 1.0), other);
+      expect(AppColorsExt.light.lerp(other, 0.0), AppColorsExt.light);
     });
 
-    test('light and dark are genuinely different', () {
-      expect(AppColorsExt.light, isNot(AppColorsExt.dark));
+    test('there is exactly one theme', () {
+      // A guard on the decision, not on the code: if a dark palette is ever
+      // reintroduced, this is the test that should be deliberately deleted
+      // rather than a surprise somebody discovers in Settings.
+      expect(buildTheme().brightness, Brightness.light);
     });
   });
 
-  group('dark mode is a translation, not an inversion', () {
+  group('the palette is legible in daylight', () {
     test('never pure black on pure white', () {
-      for (final p in [AppColorsExt.light, AppColorsExt.dark]) {
-        expect(p.screen, isNot(const Color(0xFF000000)));
-        expect(p.screen, isNot(const Color(0xFFFFFFFF)));
-        expect(p.ink, isNot(const Color(0xFF000000)));
-        expect(p.ink, isNot(const Color(0xFFFFFFFF)));
-      }
+      const p = AppColorsExt.light;
+      expect(p.screen, isNot(const Color(0xFF000000)));
+      expect(p.screen, isNot(const Color(0xFFFFFFFF)));
+      expect(p.ink, isNot(const Color(0xFF000000)));
+      expect(p.ink, isNot(const Color(0xFFFFFFFF)));
     });
 
-    test('body and secondary text clear 4.5:1 in both themes', () {
-      for (final entry in {
-        'light': AppColorsExt.light,
-        'dark': AppColorsExt.dark,
+    test('body and secondary text clear 4.5:1', () {
+      const p = AppColorsExt.light;
+      for (final pair in {
+        'ink on screen': (p.ink, p.screen),
+        'ink2 on screen': (p.ink2, p.screen),
+        'inkSoft on screen': (p.inkSoft, p.screen),
+        'ink on card': (p.ink, p.card),
+        'inkSoft on card': (p.inkSoft, p.card),
+        'onFill on fill': (p.onFill, p.fill),
+        'chipInk on coral': (p.chipInk, p.coralA),
+        'chipInkSoft on coral': (p.chipInkSoft, p.coralA),
+        // The three state pills carry meaning — qualified, unconfirmed,
+        // closing — so their labels have to survive the solid colour behind
+        // them, in sunlight, at arm's length.
+        'onGood on good': (p.onGood, p.good),
+        'onWarn on warn': (p.onWarn, p.warn),
+        'onDanger on danger': (p.onDanger, p.danger),
       }.entries) {
-        final p = entry.value;
-        for (final pair in {
-          'ink on screen': (p.ink, p.screen),
-          'ink2 on screen': (p.ink2, p.screen),
-          'inkSoft on screen': (p.inkSoft, p.screen),
-          'ink on card': (p.ink, p.card),
-          'inkSoft on card': (p.inkSoft, p.card),
-          'onFill on fill': (p.onFill, p.fill),
-          'chipInk on coral': (p.chipInk, p.coralA),
-          'chipInkSoft on coral': (p.chipInkSoft, p.coralA),
-        }.entries) {
-          expect(contrast(pair.value.$1, pair.value.$2), greaterThanOrEqualTo(4.5),
-              reason: '${entry.key}: ${pair.key} is below 4.5:1');
-        }
+        expect(contrast(pair.value.$1, pair.value.$2), greaterThanOrEqualTo(4.5),
+            reason: '${pair.key} is below 4.5:1');
       }
     });
 
     test('chip icons clear the 3:1 bar for non-text contrast', () {
-      for (final p in [AppColorsExt.light, AppColorsExt.dark]) {
-        for (final key in ['coral', 'sage', 'blue']) {
-          final gradient = p.chip(key);
-          for (final stop in gradient.colors) {
-            expect(contrast(p.chipOn(key), stop), greaterThanOrEqualTo(3.0),
-                reason: '$key icon is invisible on part of its own gradient');
-          }
+      const p = AppColorsExt.light;
+      for (final key in ['coral', 'sage', 'blue']) {
+        final gradient = p.chip(key);
+        for (final stop in gradient.colors) {
+          expect(contrast(p.chipOn(key), stop), greaterThanOrEqualTo(3.0),
+              reason: '$key icon is invisible on part of its own gradient');
         }
       }
     });

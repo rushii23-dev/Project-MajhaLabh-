@@ -205,7 +205,7 @@ void main() {
 
     Future<void> pump(WidgetTester tester, Widget child) async {
       await tester.pumpWidget(MaterialApp(
-        theme: buildTheme(Brightness.light),
+        theme: buildTheme(),
         home: Scaffold(body: child),
       ));
       await tester.pumpAndSettle();
@@ -279,7 +279,7 @@ void main() {
       expect(app.eligibleTotalIsUnverified, isTrue);
 
       await tester.pumpWidget(MaterialApp(
-        theme: buildTheme(Brightness.light),
+        theme: buildTheme(),
         home: const RevealScreen(),
       ));
       // The count-up is armed by a post-frame Future.delayed, which schedules

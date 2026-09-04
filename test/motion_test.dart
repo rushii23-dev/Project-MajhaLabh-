@@ -26,7 +26,7 @@ void main() {
 
   Future<void> pump(WidgetTester tester, Widget child) async {
     await tester.pumpWidget(
-        MaterialApp(theme: buildTheme(Brightness.light), home: child));
+        MaterialApp(theme: buildTheme(), home: child));
     await tester.pumpAndSettle();
   }
 
@@ -121,11 +121,13 @@ void main() {
   group('the reveal sequence', () {
     testWidgets('the way on is live from the first frame', (tester) async {
       await tester.pumpWidget(MaterialApp(
-          theme: buildTheme(Brightness.light), home: const RevealScreen()));
+          theme: buildTheme(), home: const RevealScreen()));
       await tester.pump(); // one frame only — the sequence has not started
 
       expect(find.text('See my schemes'), findsOneWidget,
           reason: 'no animation in this app may hold somebody up');
+      expect(find.text('Tap anywhere to skip'), findsOneWidget,
+          reason: 'the whole screen is the skip target, and says so');
 
       await tester.pump(const Duration(milliseconds: 2000));
       await tester.pumpAndSettle();
@@ -139,11 +141,14 @@ void main() {
       app.computeEligible();
 
       await tester.pumpWidget(MaterialApp(
-          theme: buildTheme(Brightness.light), home: const RevealScreen()));
+          theme: buildTheme(), home: const RevealScreen()));
       await tester.pump(const Duration(milliseconds: 2000));
       await tester.pumpAndSettle();
 
-      expect(find.text(app.rupees(app.yearlyTotal)), findsOneWidget);
+      // More than once on purpose: the hero states the total, and the
+      // breakdown tile beneath restates it as the recurring-cash share. When
+      // there are no one-time or cover schemes the two are the same figure.
+      expect(find.text(app.rupees(app.yearlyTotal)), findsAtLeastNWidgets(1));
     });
 
     testWidgets('reduced motion goes straight to the finished figure',
@@ -154,10 +159,10 @@ void main() {
 
       app.computeEligible();
       await tester.pumpWidget(MaterialApp(
-          theme: buildTheme(Brightness.light), home: const RevealScreen()));
+          theme: buildTheme(), home: const RevealScreen()));
       await tester.pump();
 
-      expect(find.text(app.rupees(app.yearlyTotal)), findsOneWidget,
+      expect(find.text(app.rupees(app.yearlyTotal)), findsAtLeastNWidgets(1),
           reason: 'with animation off there is no count-up to watch, so the '
               'answer must already be there');
       expect(tester.takeException(), isNull);

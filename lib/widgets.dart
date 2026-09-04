@@ -257,12 +257,43 @@ String statusLabel(ApplicationStatus s) => switch (s) {
       ApplicationStatus.rejected => app.t('Rejected', 'नाकारला'),
     };
 
+/// What a scheme is worth, as a figure. Null when it pays in kind — grain, a
+/// gas connection, a training place — where inventing a rupee value would be
+/// the app guessing at the very number it promises never to guess at.
+int? schemeValue(Scheme s) {
+  final v = switch (s.benefitType) {
+    'recurring' => s.annualValue,
+    'oneTime' => s.oneTimeValue,
+    'cover' => s.coverValue,
+    _ => 0,
+  };
+  return v > 0 ? v : null;
+}
+
+/// The word under the figure. Says what *kind* of money it is, because ₹5 lakh
+/// of insurance cover and ₹5 lakh in the bank are not the same news.
+///
+/// A scheme with no rupee figure is described as paying no cash, whatever its
+/// benefitType claims. Free grain is filed under "cover" in the content, but
+/// captioning it *in kind · cover* invites someone to read a ceiling into a
+/// sack of wheat.
+String perLabel(Scheme s) => schemeValue(s) == null
+    ? app.t('no cash', 'रोख नाही')
+    : switch (s.benefitType) {
+        'recurring' => app.t('per year', 'दरवर्षी'),
+        'oneTime' => app.t('one-time', 'एकवेळ'),
+        'cover' => app.t('cover', 'कवच'),
+        _ => app.t('no cash', 'रोख नाही'),
+      };
+
 /// One scheme in a list. Shared by every list in the app so a card means the
 /// same thing everywhere.
 ///
-/// The benefit amount is the loudest thing on it — that is what the user came
-/// to find out, and burying it under the scheme's official name is how most
-/// government sites lose people.
+/// Laid out as the design specifies: a gradient rail down the left edge that
+/// names the category before anything is read, the scheme and its benefit in
+/// the middle, and the figure alone in its own right-hand column. The figure is
+/// what the user came for, and giving it a column of its own means the eye can
+/// run down a list of two hundred schemes reading only money.
 class SchemeCard extends StatelessWidget {
   final Scheme scheme;
   final VoidCallback onTap;
@@ -270,11 +301,16 @@ class SchemeCard extends StatelessWidget {
   /// Shown on the eligibility list, where "you qualify" is the whole point.
   /// Omitted when browsing, where it would be a claim we haven't checked.
   final bool showEligible;
+
+  /// Set on the All Schemes tab, where a scheme the user misses by exactly one
+  /// rule is worth saying so about rather than leaving blank.
+  final bool showNearMiss;
   const SchemeCard({
     super.key,
     required this.scheme,
     required this.onTap,
     this.showEligible = false,
+    this.showNearMiss = false,
   });
 
   @override
@@ -283,95 +319,167 @@ class SchemeCard extends StatelessWidget {
     final status = app.statusOf(scheme.id);
     final deadline = scheme.applicationDeadline;
     final expired = app.isExpired(scheme);
+    final value = schemeValue(scheme);
+    final near = showNearMiss &&
+        !expired &&
+        !app.isEligible(scheme) &&
+        app.onboardingComplete &&
+        app.unmetFor(scheme).length == 1;
 
     return PressResponse(
       onTap: onTap,
       borderRadius: BorderRadius.circular(20),
       child: Container(
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: c.card,
+          // A closed scheme is still findable, but it stops looking like a
+          // sheet of paper you can act on.
+          color: expired ? c.card.withValues(alpha: 0.55) : c.card,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: c.line),
+          border: Border.all(color: expired ? c.line2 : c.line),
         ),
-        padding: const EdgeInsets.fromLTRB(14, 14, 6, 14),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: kTapTarget,
-              height: kTapTarget,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                gradient: c.chip(scheme.chipColor),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Icon(iconForCategory(scheme.category),
-                  size: 24, color: c.chipOn(scheme.chipColor)),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Money first.
-                  Text(app.tr(scheme.benefit),
-                      style: AppText.heading(context, size: 17)),
-                  const SizedBox(height: 3),
-                  Text(app.tr(scheme.short), style: AppText.label(context)),
-                  const SizedBox(height: 9),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // The rail. Full height by design — it reads as the card being
+              // cut from a coloured sheet rather than as a decoration stuck on.
+              if (!expired)
+                Container(
+                    width: 8,
+                    decoration:
+                        BoxDecoration(gradient: c.chip(scheme.chipColor))),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 14, 8, 14),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Never "you qualify" on a scheme nobody can apply to
-                      // any more — the closed pill below is the honest one.
-                      if (showEligible && !expired)
-                        Pill(
-                          label: app.t('You qualify', 'तुम्ही पात्र'),
-                          icon: Icons.check,
-                          fg: c.sageDeep,
-                          bg: c.sageDeep.withValues(alpha: 0.12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(app.tr(scheme.short),
+                                style: AppText.heading(context, size: 16)
+                                    .copyWith(
+                                        fontWeight: FontWeight.w600,
+                                        color: expired ? c.inkSoft : c.ink)),
+                            const SizedBox(height: 3),
+                            Text(app.tr(scheme.benefit),
+                                style: AppText.label(context, size: 15)),
+                            const SizedBox(height: 9),
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 6,
+                              children: [
+                                // Never "you qualify" on a scheme nobody can
+                                // apply to any more — the closed pill is the
+                                // honest one.
+                                if (showEligible && !expired)
+                                  Pill(
+                                    label: app.t('✓ You qualify',
+                                        '✓ तुम्ही पात्र'),
+                                    fg: c.onGood,
+                                    bg: c.good,
+                                  ),
+                                if (near)
+                                  Pill(
+                                    label: app.t('Missed by one rule',
+                                        'एका अटीने हुकले'),
+                                    fg: c.onWarn,
+                                    bg: c.warn,
+                                  ),
+                                if (status != ApplicationStatus.none)
+                                  Pill(
+                                    label: statusLabel(status),
+                                    icon: Icons.flag_outlined,
+                                    fg: c.ink2,
+                                    bg: c.line2,
+                                  ),
+                                if (expired)
+                                  Pill(
+                                    label: app.t(
+                                        'Applications closed', 'अर्ज बंद'),
+                                    icon: Icons.event_busy_outlined,
+                                    fg: c.inkSoft,
+                                    bg: c.line2,
+                                  )
+                                else if (deadline != null)
+                                  // The solid danger pill is spent only on a
+                                  // date somebody can still act on. A cut-off
+                                  // ten months out is information, not a reason
+                                  // to make anyone anxious.
+                                  Pill(
+                                    label: app.isClosingSoon(scheme)
+                                        ? app.t(
+                                            'closes in ${scheme.daysLeftOn(app.today)} days',
+                                            '${app.digits('${scheme.daysLeftOn(app.today)}')} दिवसांत बंद')
+                                        : app.t(
+                                            'By ${app.formatDate(deadline)}',
+                                            '${app.formatDate(deadline)} पर्यंत'),
+                                    icon: app.isClosingSoon(scheme)
+                                        ? null
+                                        : Icons.event_outlined,
+                                    fg: app.isClosingSoon(scheme)
+                                        ? c.onDanger
+                                        : c.inkSoft,
+                                    bg: app.isClosingSoon(scheme)
+                                        ? c.danger
+                                        : c.line2,
+                                  ),
+                                // Turmeric, and worded as an admission rather
+                                // than a hedge: nobody has checked this.
+                                if (app.freshnessOf(scheme) != Freshness.fresh)
+                                  Pill(
+                                    label: app.t(
+                                        'Not yet checked', 'पडताळणी बाकी'),
+                                    fg: c.onWarn,
+                                    bg: c.warn,
+                                  ),
+                              ],
+                            ),
+                          ],
                         ),
-                      if (status != ApplicationStatus.none)
-                        Pill(
-                          label: statusLabel(status),
-                          icon: Icons.flag_outlined,
-                          fg: c.ink2,
-                          bg: c.line2,
+                      ),
+                      const SizedBox(width: 10),
+                      // The money column shrinks rather than overflows. At
+                      // 200% text scale on a 360dp phone a six-figure amount
+                      // is wider than the space left beside a Marathi scheme
+                      // name, and the figure scaling down is the right loss —
+                      // it stays readable and stays in its column.
+                      Flexible(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerRight,
+                              child: Text(
+                                value == null
+                                    ? app.t('in kind', 'वस्तूरूप')
+                                    : app.rupees(value),
+                                maxLines: 1,
+                                style: value == null
+                                    ? AppText.label(context, size: 15)
+                                    : AppText.money(context,
+                                        size: 20,
+                                        color: expired ? c.inkSoft : c.ink),
+                              ),
+                            ),
+                            Text(perLabel(scheme),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppText.micro(context)),
+                            SaveButton(schemeId: scheme.id, size: 20),
+                          ],
                         ),
-                      if (expired)
-                        Pill(
-                          label: app.t('Applications closed', 'अर्ज बंद'),
-                          icon: Icons.event_busy_outlined,
-                          fg: c.inkSoft,
-                          bg: c.line2,
-                        )
-                      else if (deadline != null)
-                        // Coral is spent only on a date somebody can still act
-                        // on. A cut-off ten months out is information, not a
-                        // reason to make anyone anxious.
-                        Pill(
-                          label: app.t('By ${app.formatDate(deadline)}',
-                              '${app.formatDate(deadline)} पर्यंत'),
-                          icon: Icons.event_outlined,
-                          fg: app.isClosingSoon(scheme) ? c.coralDeep : c.inkSoft,
-                          bg: app.isClosingSoon(scheme)
-                              ? c.coralDeep.withValues(alpha: 0.12)
-                              : c.line2,
-                        ),
-                      if (scheme.valueIsEstimate)
-                        Pill(
-                          label: app.t('Approx', 'अंदाजे'),
-                          fg: c.inkSoft,
-                          bg: c.line2,
-                        ),
+                      ),
                     ],
                   ),
-                ],
+                ),
               ),
-            ),
-            SaveButton(schemeId: scheme.id),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -418,6 +526,304 @@ class EmptyState extends StatelessWidget {
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// A rounded chip that toggles. Used for both filters ("only what I qualify
+/// for") and categories, which differ only in whether they carry a colour dot.
+class ChipButton extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  /// The category's gradient, shown as a dot. Null on a plain filter chip.
+  final Gradient? dot;
+  const ChipButton({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.dot,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: selected ? c.fill : c.card,
+        borderRadius: BorderRadius.circular(30),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(30),
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 40),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(30),
+              border: Border.all(color: selected ? c.fill : c.line2),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (dot != null) ...[
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration:
+                        BoxDecoration(gradient: dot, shape: BoxShape.circle),
+                  ),
+                  const SizedBox(width: 7),
+                ],
+                Text(label,
+                    style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: selected ? c.onFill : c.ink)),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The sticky search field: a paper pill on the sand ground.
+class SearchPill extends StatelessWidget {
+  final TextEditingController controller;
+  final String hint;
+  final ValueChanged<String> onChanged;
+  const SearchPill({
+    super.key,
+    required this.controller,
+    required this.hint,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    final has = controller.text.trim().isNotEmpty;
+    return Container(
+      decoration: BoxDecoration(
+        color: c.card,
+        borderRadius: BorderRadius.circular(30),
+        border: Border.all(color: c.line),
+      ),
+      padding: const EdgeInsets.only(left: 18, right: 6),
+      child: Row(
+        children: [
+          Icon(Icons.search, size: 20, color: c.inkSoft),
+          const SizedBox(width: 10),
+          Expanded(
+            child: TextField(
+              controller: controller,
+              onChanged: onChanged,
+              style: AppText.bodyText(context),
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                isDense: true,
+                hintText: hint,
+                hintStyle: AppText.bodyText(context, color: c.inkSoft),
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                contentPadding: const EdgeInsets.symmetric(vertical: 14),
+              ),
+            ),
+          ),
+          if (has)
+            IconButton(
+              tooltip: app.t('Clear', 'पुसा'),
+              icon: Icon(Icons.close, size: 20, color: c.inkSoft),
+              onPressed: () {
+                controller.clear();
+                onChanged('');
+              },
+            )
+          else
+            const SizedBox(width: 12),
+        ],
+      ),
+    );
+  }
+}
+
+/// A category header: the gradient swatch that ties the section to its cards,
+/// the name in the serif, and how many schemes sit under it.
+class SectionHead extends StatelessWidget {
+  final String title;
+  final String? count;
+  final Gradient? swatch;
+  const SectionHead(this.title, {super.key, this.count, this.swatch});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 14, 6, 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          if (swatch != null) ...[
+            Container(
+              width: 22,
+              height: 22,
+              decoration: BoxDecoration(
+                gradient: swatch,
+                borderRadius: BorderRadius.circular(7),
+              ),
+            ),
+            const SizedBox(width: 9),
+          ],
+          Flexible(child: Text(title, style: AppText.serif(context, size: 17))),
+          if (count != null) ...[
+            const SizedBox(width: 8),
+            Text(count!, style: AppText.micro(context)),
+          ],
+          const SizedBox(width: 10),
+          Expanded(child: Container(height: 1, color: c.line2)),
+        ],
+      ),
+    );
+  }
+}
+
+/// The floating pill navigation. Four tabs, riding above the content on a
+/// fade of the ground colour so the list scrolls behind it rather than
+/// stopping dead at a bar.
+class PillNav extends StatelessWidget {
+  final int index;
+  final ValueChanged<int> onSelect;
+  final List<(IconData icon, String label)> tabs;
+  const PillNav({
+    super.key,
+    required this.index,
+    required this.onSelect,
+    required this.tabs,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 18, 14, 8),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [c.screen.withValues(alpha: 0), c.screen],
+          stops: const [0, 0.4],
+        ),
+      ),
+      child: Container(
+        decoration: BoxDecoration(
+          color: c.card,
+          borderRadius: BorderRadius.circular(40),
+          border: Border.all(color: c.line),
+        ),
+        padding: const EdgeInsets.all(6),
+        child: Row(
+          children: [
+            for (int i = 0; i < tabs.length; i++)
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  selected: i == index,
+                  child: Material(
+                    color: i == index ? c.fill : Colors.transparent,
+                    borderRadius: BorderRadius.circular(30),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(30),
+                      onTap: () => onSelect(i),
+                      child: Container(
+                        // A floor, not a fixed height. At 200% text scale an
+                        // icon and a label do not fit in 48dp, and a nav bar
+                        // that grows is better than one that clips its own
+                        // labels for the people most likely to need them.
+                        constraints:
+                            const BoxConstraints(minHeight: kTapTarget),
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 6),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(tabs[i].$1,
+                                size: 19,
+                                color: i == index ? c.onFill : c.ink),
+                            const SizedBox(height: 2),
+                            // Marathi labels are longer than the English ones
+                            // and this bar has four of them across 412dp, so
+                            // the label shrinks rather than clipping.
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(tabs[i].$2,
+                                  maxLines: 1,
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      color:
+                                          i == index ? c.onFill : c.ink)),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The turmeric admission, in full sentences.
+///
+/// It is deliberately not a one-word chip. "Unconfirmed" is a label somebody
+/// skims past; the thing that actually stops a wasted morning at a counter is
+/// the sentence telling them to check the amount first.
+class HedgeStrip extends StatelessWidget {
+  const HedgeStrip({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: c.warn,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      padding: const EdgeInsets.fromLTRB(15, 13, 15, 13),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            app.t('These figures are unconfirmed',
+                'ही आकडेवारी अद्याप पडताळलेली नाही'),
+            style: TextStyle(
+                fontSize: 16, fontWeight: FontWeight.w700, color: c.onWarn),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            app.t(
+                'Some of these amounts have not been checked against the official sites recently. Confirm each one before you count on the money.',
+                'यातील काही रकमा अलीकडे अधिकृत संकेतस्थळांवर तपासलेल्या नाहीत. पैशांवर भरवसा ठेवण्याआधी प्रत्येक योजना तपासा.'),
+            style: TextStyle(
+                fontSize: 15,
+                height: 1.4,
+                color: c.onWarn.withValues(alpha: 0.85)),
+          ),
+        ],
       ),
     );
   }
