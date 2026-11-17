@@ -19,7 +19,9 @@ name: Build APK
 
 on:
   push:
-    branches: [master]
+    # feature branches too, so an APK exists to test on a phone before the
+    # work is merged
+    branches: [master, 'feat/**']
   pull_request:
     branches: [master]
   workflow_dispatch:
