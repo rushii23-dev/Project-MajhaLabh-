@@ -7,35 +7,212 @@
       "chipColor": "coral",
       "status": "active",
       "lastVerified": null,
-      "short": { "en": "Ladki Bahin Yojana", "mr": "लाडकी बहीण योजना" },
-      "name": { "en": "Mukhyamantri Majhi Ladki Bahin Yojana", "mr": "मुख्यमंत्री माझी लाडकी बहीण योजना" },
+      "short": {
+        "en": "Ladki Bahin Yojana",
+        "mr": "लाडकी बहीण योजना"
+      },
+      "name": {
+        "en": "Mukhyamantri Majhi Ladki Bahin Yojana",
+        "mr": "मुख्यमंत्री माझी लाडकी बहीण योजना"
+      },
       "summary": {
         "en": "Monthly cash support paid directly to eligible women's bank accounts.",
         "mr": "पात्र महिलांच्या बँक खात्यात दर महिना थेट रोख मदत."
       },
       "benefitType": "recurring",
-      "benefit": { "en": "₹1,500 every month", "mr": "दर महिना ₹१,५००" },
+      "benefit": {
+        "en": "₹1,500 every month",
+        "mr": "दर महिना ₹१,५००"
+      },
       "annualValueINR": 18000,
       "applicationDeadline": null,
       "applicationMode": "both",
-      "documentsRequired": ["aadhaar", "bankAccount"],
+      "documentsRequired": [
+        "aadhaar",
+        "bankAccount"
+      ],
       "applySteps": {
-        "en": ["Keep Aadhaar and a bank account (linked to Aadhaar) ready", "Apply on the Nari Shakti Doot app or at a Setu / Anganwadi centre", "Track your installment status in the app"],
-        "mr": ["आधार व आधारशी जोडलेलं बँक खातं तयार ठेवा", "नारी शक्ती दूत अ‍ॅप किंवा सेतू / अंगणवाडी केंद्रावर अर्ज करा", "अ‍ॅपमध्ये हप्त्याची स्थिती तपासा"]
+        "en": [
+          "Keep Aadhaar and a bank account (linked to Aadhaar) ready",
+          "Apply on the Nari Shakti Doot app or at a Setu / Anganwadi centre",
+          "Track your installment status in the app"
+        ],
+        "mr": [
+          "आधार व आधारशी जोडलेलं बँक खातं तयार ठेवा",
+          "नारी शक्ती दूत अ‍ॅप किंवा सेतू / अंगणवाडी केंद्रावर अर्ज करा",
+          "अ‍ॅपमध्ये हप्त्याची स्थिती तपासा"
+        ]
       },
       "eligibility": {
-        "gender": ["female"],
-        "ageBand": ["21to40", "41to64"],
-        "incomeBand": ["below21k", "21kTo2_5L"]
+        "gender": [
+          "female"
+        ],
+        "ageBand": [
+          "21to40",
+          "41to64"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
       },
-      "department": { "en": "Women & Child Development Dept, Govt. of Maharashtra", "mr": "महिला व बालविकास विभाग, महाराष्ट्र शासन" },
+      "department": {
+        "en": "Women & Child Development Dept, Govt. of Maharashtra",
+        "mr": "महिला व बालविकास विभाग, महाराष्ट्र शासन"
+      },
       "helpline": null,
       "officialUrl": "https://ladakibahin.maharashtra.gov.in",
       "sourceNote": {
         "en": "Indicative figures from the app's first content build — confirm on ladakibahin.maharashtra.gov.in.",
         "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — ladakibahin.maharashtra.gov.in वर खात्री करा."
       },
-      "tags": ["cash", "monthly", "women"]
+      "tags": [
+        "cash",
+        "monthly",
+        "women"
+      ]
+    },
+    {
+      "id": "pmmvy",
+      "category": "women",
+      "chipColor": "coral",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Matru Vandana",
+        "mr": "मातृ वंदना"
+      },
+      "name": {
+        "en": "Pradhan Mantri Matru Vandana Yojana",
+        "mr": "प्रधानमंत्री मातृ वंदना योजना"
+      },
+      "summary": {
+        "en": "Cash support to a mother around the birth of her first child, paid into her bank account.",
+        "mr": "पहिल्या बाळाच्या जन्माच्या वेळी आईला थेट बँक खात्यात रोख मदत."
+      },
+      "benefitType": "oneTime",
+      "benefit": {
+        "en": "About ₹5,000 in instalments",
+        "mr": "हप्त्यांमध्ये सुमारे ₹५,०००"
+      },
+      "oneTimeValueINR": 5000,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "bankAccount"
+      ],
+      "applySteps": {
+        "en": [
+          "Register at your Anganwadi centre or approved health facility",
+          "Give Aadhaar and a bank account in the mother’s own name",
+          "Instalments arrive after the registered check-ups"
+        ],
+        "mr": [
+          "अंगणवाडी केंद्रावर किंवा मान्यताप्राप्त आरोग्य केंद्रावर नोंदणी करा",
+          "आधार व आईच्याच नावावरील बँक खातं द्या",
+          "नोंदवलेल्या तपासण्यांनंतर हप्ते जमा होतात"
+        ]
+      },
+      "eligibility": {
+        "gender": [
+          "female"
+        ],
+        "ageBand": [
+          "18to20",
+          "21to40"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
+      },
+      "department": {
+        "en": "Ministry of Women & Child Development, Govt. of India",
+        "mr": "महिला व बालविकास मंत्रालय, भारत सरकार"
+      },
+      "helpline": null,
+      "officialUrl": "https://pmmvy.wcd.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on pmmvy.wcd.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी pmmvy.wcd.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "cash",
+        "women",
+        "maternity"
+      ]
+    },
+    {
+      "id": "janani_suraksha",
+      "category": "women",
+      "chipColor": "coral",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Janani Suraksha",
+        "mr": "जननी सुरक्षा"
+      },
+      "name": {
+        "en": "Janani Suraksha Yojana",
+        "mr": "जननी सुरक्षा योजना"
+      },
+      "summary": {
+        "en": "Cash help for giving birth in a government or accredited hospital instead of at home.",
+        "mr": "घरी नव्हे तर सरकारी किंवा मान्यताप्राप्त रुग्णालयात प्रसूतीसाठी रोख मदत."
+      },
+      "benefitType": "oneTime",
+      "benefit": {
+        "en": "Cash help at delivery",
+        "mr": "प्रसूतीच्या वेळी रोख मदत"
+      },
+      "oneTimeValueINR": 700,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "bankAccount"
+      ],
+      "applySteps": {
+        "en": [
+          "Register the pregnancy with your ASHA worker or health centre",
+          "Deliver at a government or accredited hospital",
+          "The amount is paid into your bank account after delivery"
+        ],
+        "mr": [
+          "तुमच्या आशा कार्यकर्तीकडे किंवा आरोग्य केंद्रावर गर्भधारणेची नोंद करा",
+          "सरकारी किंवा मान्यताप्राप्त रुग्णालयात प्रसूती करा",
+          "प्रसूतीनंतर रक्कम बँक खात्यात जमा होते"
+        ]
+      },
+      "eligibility": {
+        "gender": [
+          "female"
+        ],
+        "ageBand": [
+          "18to20",
+          "21to40"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
+      },
+      "department": {
+        "en": "Public Health Dept, Govt. of Maharashtra",
+        "mr": "सार्वजनिक आरोग्य विभाग, महाराष्ट्र शासन"
+      },
+      "helpline": null,
+      "officialUrl": "https://arogya.maharashtra.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on arogya.maharashtra.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी arogya.maharashtra.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "cash",
+        "women",
+        "maternity"
+      ]
     }
   ]
 }

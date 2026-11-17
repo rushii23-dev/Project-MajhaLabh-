@@ -3,7 +3,7 @@ import 'app_state.dart';
 import 'theme.dart';
 import 'screens/details_screen.dart';
 import 'screens/home_shell.dart';
-import 'screens/intro_screen.dart';
+import 'screens/welcome_screen.dart';
 import 'screens/onboarding_screen.dart';
 
 void main() {
@@ -89,11 +89,11 @@ class _BootstrapState extends State<_Bootstrap> {
 
         // Four doors: never seen the app, stopped at the details form, part
         // way through the questions, or a returning user who should land on
-        // their own home screen rather than the tutorial.
+        // their own home screen rather than the welcome.
         //
         // Nobody is asked to pick a language before they know what the app is.
-        // It opens in Marathi on the story, with the toggle in the corner.
-        if (!app.hasSeenIntro) return const IntroScreen();
+        // The welcome opens in Marathi, with the toggle in the corner.
+        if (!app.hasSeenIntro) return const WelcomeScreen();
         if (!app.detailsComplete) return const DetailsScreen();
         if (!app.onboardingComplete) return const OnboardingScreen();
         return const HomeShell();

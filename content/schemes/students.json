@@ -7,36 +7,457 @@
       "chipColor": "blue",
       "status": "active",
       "lastVerified": null,
-      "short": { "en": "Post-Matric Scholarship", "mr": "मॅट्रिकोत्तर शिष्यवृत्ती" },
-      "name": { "en": "MahaDBT Post-Matric Scholarship", "mr": "महाडीबीटी मॅट्रिकोत्तर शिष्यवृत्ती" },
+      "short": {
+        "en": "Post-Matric Scholarship",
+        "mr": "मॅट्रिकोत्तर शिष्यवृत्ती"
+      },
+      "name": {
+        "en": "MahaDBT Post-Matric Scholarship",
+        "mr": "महाडीबीटी मॅट्रिकोत्तर शिष्यवृत्ती"
+      },
       "summary": {
         "en": "Tuition, exam fees and maintenance allowance for reserved-category students after class 10.",
         "mr": "दहावीनंतर राखीव प्रवर्गातील विद्यार्थ्यांना शिक्षण शुल्क, परीक्षा शुल्क व निर्वाह भत्ता."
       },
       "benefitType": "recurring",
-      "benefit": { "en": "Fees + maintenance (varies by course)", "mr": "शुल्क + निर्वाह भत्ता (अभ्यासक्रमानुसार बदलतो)" },
+      "benefit": {
+        "en": "Fees + maintenance (varies by course)",
+        "mr": "शुल्क + निर्वाह भत्ता (अभ्यासक्रमानुसार बदलतो)"
+      },
       "annualValueINR": 25000,
       "annualValueIsEstimate": true,
       "applicationDeadline": null,
       "applicationMode": "online",
-      "documentsRequired": ["incomeCertificate", "casteCertificate", "collegeDocuments"],
+      "documentsRequired": [
+        "incomeCertificate",
+        "casteCertificate",
+        "collegeDocuments"
+      ],
       "applySteps": {
-        "en": ["Register on the MahaDBT portal with your details", "Upload income, caste and college documents", "Submit before the deadline and note your application ID"],
-        "mr": ["महाडीबीटी पोर्टलवर नोंदणी करा", "उत्पन्न, जात व महाविद्यालयाची कागदपत्रं अपलोड करा", "मुदतीपूर्वी अर्ज करा व अर्ज क्रमांक जपून ठेवा"]
+        "en": [
+          "Register on the MahaDBT portal with your details",
+          "Upload income, caste and college documents",
+          "Submit before the deadline and note your application ID"
+        ],
+        "mr": [
+          "महाडीबीटी पोर्टलवर नोंदणी करा",
+          "उत्पन्न, जात व महाविद्यालयाची कागदपत्रं अपलोड करा",
+          "मुदतीपूर्वी अर्ज करा व अर्ज क्रमांक जपून ठेवा"
+        ]
       },
       "eligibility": {
-        "occupation": ["student"],
-        "socialCategory": ["obc", "scst", "vjnt"],
-        "incomeBand": ["below21k", "21kTo2_5L", "2_5LTo8L"]
+        "occupation": [
+          "student"
+        ],
+        "socialCategory": [
+          "obc",
+          "scst",
+          "vjnt"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L",
+          "2_5LTo8L"
+        ]
       },
-      "department": { "en": "Social Justice / Higher Education Depts, Govt. of Maharashtra", "mr": "सामाजिक न्याय / उच्च शिक्षण विभाग, महाराष्ट्र शासन" },
+      "department": {
+        "en": "Social Justice / Higher Education Depts, Govt. of Maharashtra",
+        "mr": "सामाजिक न्याय / उच्च शिक्षण विभाग, महाराष्ट्र शासन"
+      },
       "helpline": null,
       "officialUrl": "https://mahadbt.maharashtra.gov.in",
       "sourceNote": {
         "en": "Indicative figures from the app's first content build — the amount varies by course, so confirm on mahadbt.maharashtra.gov.in.",
         "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — रक्कम अभ्यासक्रमानुसार बदलते, mahadbt.maharashtra.gov.in वर खात्री करा."
       },
-      "tags": ["education", "scholarship", "students", "estimate"]
+      "tags": [
+        "education",
+        "scholarship",
+        "students",
+        "estimate"
+      ]
+    },
+    {
+      "id": "pre_matric_scholarship",
+      "category": "students",
+      "chipColor": "blue",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Pre-Matric Scholarship",
+        "mr": "मॅट्रिकपूर्व शिष्यवृत्ती"
+      },
+      "name": {
+        "en": "Pre-Matric Scholarship for SC / ST / OBC students",
+        "mr": "अनुसूचित जाती / जमाती / इमाव विद्यार्थ्यांसाठी मॅट्रिकपूर्व शिष्यवृत्ती"
+      },
+      "summary": {
+        "en": "Help with school costs before Class 10 for students from reserved categories.",
+        "mr": "दहावीपूर्वीच्या शालेय खर्चासाठी राखीव प्रवर्गातील विद्यार्थ्यांना मदत."
+      },
+      "benefitType": "recurring",
+      "benefit": {
+        "en": "Yearly scholarship",
+        "mr": "वार्षिक शिष्यवृत्ती"
+      },
+      "annualValueINR": 6000,
+      "annualValueIsEstimate": true,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "casteCertificate",
+        "incomeCertificate",
+        "bankAccount",
+        "collegeDocuments"
+      ],
+      "applySteps": {
+        "en": [
+          "Ask your school to confirm it is registered on MahaDBT",
+          "Apply on MahaDBT with your caste and income certificates",
+          "Track the application until the amount reaches your bank account"
+        ],
+        "mr": [
+          "तुमची शाळा महाडीबीटीवर नोंदणीकृत आहे का ते विचारा",
+          "जात व उत्पन्न दाखल्यांसह महाडीबीटीवर अर्ज करा",
+          "रक्कम बँक खात्यात येईपर्यंत अर्जाचा पाठपुरावा करा"
+        ]
+      },
+      "eligibility": {
+        "occupation": [
+          "student"
+        ],
+        "ageBand": [
+          "under18"
+        ],
+        "socialCategory": [
+          "scst",
+          "obc",
+          "vjnt"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
+      },
+      "department": {
+        "en": "Social Justice & Special Assistance Dept, Govt. of Maharashtra",
+        "mr": "सामाजिक न्याय व विशेष सहाय्य विभाग, महाराष्ट्र शासन"
+      },
+      "helpline": null,
+      "officialUrl": "https://mahadbt.maharashtra.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on mahadbt.maharashtra.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी mahadbt.maharashtra.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "scholarship",
+        "student",
+        "estimate"
+      ]
+    },
+    {
+      "id": "ebc_fee_waiver",
+      "category": "students",
+      "chipColor": "blue",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "EBC fee waiver",
+        "mr": "ईबीसी शुल्क सवलत"
+      },
+      "name": {
+        "en": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulk Shishyavrutti Yojana",
+        "mr": "राजर्षी छत्रपती शाहू महाराज शिक्षण शुल्क शिष्यवृत्ती योजना"
+      },
+      "summary": {
+        "en": "Part of the college tuition fee paid for students from economically weaker families.",
+        "mr": "आर्थिकदृष्ट्या दुर्बल कुटुंबातील विद्यार्थ्यांचं महाविद्यालयीन शुल्क अंशतः भरलं जातं."
+      },
+      "benefitType": "recurring",
+      "benefit": {
+        "en": "Part of the tuition fee waived",
+        "mr": "शिक्षण शुल्काचा काही भाग माफ"
+      },
+      "annualValueINR": 25000,
+      "annualValueIsEstimate": true,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "incomeCertificate",
+        "domicileCertificate",
+        "collegeDocuments",
+        "bankAccount"
+      ],
+      "applySteps": {
+        "en": [
+          "Apply on MahaDBT in the year you take admission",
+          "Upload the income certificate and your admission papers",
+          "The waiver is settled with your college"
+        ],
+        "mr": [
+          "प्रवेश घेतलेल्या वर्षी महाडीबीटीवर अर्ज करा",
+          "उत्पन्नाचा दाखला व प्रवेशाची कागदपत्रं अपलोड करा",
+          "सवलत तुमच्या महाविद्यालयाकडे जमा केली जाते"
+        ]
+      },
+      "eligibility": {
+        "occupation": [
+          "student"
+        ],
+        "ageBand": [
+          "18to20",
+          "21to40"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
+      },
+      "department": {
+        "en": "Higher & Technical Education Dept, Govt. of Maharashtra",
+        "mr": "उच्च व तंत्रशिक्षण विभाग, महाराष्ट्र शासन"
+      },
+      "helpline": null,
+      "officialUrl": "https://mahadbt.maharashtra.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on mahadbt.maharashtra.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी mahadbt.maharashtra.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "scholarship",
+        "student",
+        "fees",
+        "estimate"
+      ]
+    },
+    {
+      "id": "vasatigruh_bhatta",
+      "category": "students",
+      "chipColor": "sage",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Hostel allowance",
+        "mr": "वसतिगृह भत्ता"
+      },
+      "name": {
+        "en": "Dr. Panjabrao Deshmukh Vasatigruh Nirvah Bhatta Yojana",
+        "mr": "डॉ. पंजाबराव देशमुख वसतिगृह निर्वाह भत्ता योजना"
+      },
+      "summary": {
+        "en": "A living allowance for students who have to stay away from home to study.",
+        "mr": "शिक्षणासाठी घरापासून दूर राहावं लागणाऱ्या विद्यार्थ्यांना निर्वाह भत्ता."
+      },
+      "benefitType": "recurring",
+      "benefit": {
+        "en": "Yearly maintenance allowance",
+        "mr": "वार्षिक निर्वाह भत्ता"
+      },
+      "annualValueINR": 30000,
+      "annualValueIsEstimate": true,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "incomeCertificate",
+        "collegeDocuments",
+        "bankAccount"
+      ],
+      "applySteps": {
+        "en": [
+          "Apply on MahaDBT alongside your scholarship application",
+          "Attach proof that you are staying away from home",
+          "The allowance is paid into your bank account"
+        ],
+        "mr": [
+          "शिष्यवृत्तीच्या अर्जासोबत महाडीबीटीवर अर्ज करा",
+          "घरापासून दूर राहत असल्याचा पुरावा जोडा",
+          "भत्ता बँक खात्यात जमा होतो"
+        ]
+      },
+      "eligibility": {
+        "occupation": [
+          "student"
+        ],
+        "ageBand": [
+          "18to20",
+          "21to40"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
+      },
+      "department": {
+        "en": "Higher & Technical Education Dept, Govt. of Maharashtra",
+        "mr": "उच्च व तंत्रशिक्षण विभाग, महाराष्ट्र शासन"
+      },
+      "helpline": null,
+      "officialUrl": "https://mahadbt.maharashtra.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on mahadbt.maharashtra.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी mahadbt.maharashtra.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "scholarship",
+        "student",
+        "hostel",
+        "estimate"
+      ]
+    },
+    {
+      "id": "nmms_scholarship",
+      "category": "students",
+      "chipColor": "blue",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "NMMS Scholarship",
+        "mr": "एनएमएमएस शिष्यवृत्ती"
+      },
+      "name": {
+        "en": "National Means-cum-Merit Scholarship",
+        "mr": "राष्ट्रीय आर्थिक दुर्बल घटक शिष्यवृत्ती"
+      },
+      "summary": {
+        "en": "A scholarship from Class 9 to 12 for able students from low-income families, through an exam.",
+        "mr": "परीक्षेद्वारे कमी उत्पन्न असलेल्या कुटुंबांतील हुशार विद्यार्थ्यांना नववी ते बारावीसाठी शिष्यवृत्ती."
+      },
+      "benefitType": "recurring",
+      "benefit": {
+        "en": "Yearly scholarship to Class 12",
+        "mr": "बारावीपर्यंत वार्षिक शिष्यवृत्ती"
+      },
+      "annualValueINR": 12000,
+      "annualValueIsEstimate": true,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "incomeCertificate",
+        "collegeDocuments",
+        "bankAccount"
+      ],
+      "applySteps": {
+        "en": [
+          "Sit the NMMS examination in Class 8 through your school",
+          "If selected, register on the National Scholarship Portal",
+          "Renew the scholarship each year until Class 12"
+        ],
+        "mr": [
+          "शाळेमार्फत आठवीत एनएमएमएस परीक्षा द्या",
+          "निवड झाल्यास राष्ट्रीय शिष्यवृत्ती संकेतस्थळावर नोंदणी करा",
+          "बारावीपर्यंत दरवर्षी शिष्यवृत्तीचं नूतनीकरण करा"
+        ]
+      },
+      "eligibility": {
+        "occupation": [
+          "student"
+        ],
+        "ageBand": [
+          "under18"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
+      },
+      "department": {
+        "en": "School Education Dept, Govt. of Maharashtra",
+        "mr": "शालेय शिक्षण विभाग, महाराष्ट्र शासन"
+      },
+      "helpline": null,
+      "officialUrl": "https://scholarships.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on scholarships.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी scholarships.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "scholarship",
+        "student",
+        "merit",
+        "estimate"
+      ]
+    },
+    {
+      "id": "pragati_girls_technical",
+      "category": "students",
+      "chipColor": "coral",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Pragati (girls)",
+        "mr": "प्रगती (मुलींसाठी)"
+      },
+      "name": {
+        "en": "AICTE Pragati Scholarship for Girl Students",
+        "mr": "एआयसीटीई प्रगती शिष्यवृत्ती (विद्यार्थिनींसाठी)"
+      },
+      "summary": {
+        "en": "A scholarship for girls studying a technical diploma or degree in an AICTE-approved college.",
+        "mr": "एआयसीटीई मान्यताप्राप्त महाविद्यालयात तांत्रिक पदविका किंवा पदवी शिकणाऱ्या मुलींसाठी शिष्यवृत्ती."
+      },
+      "benefitType": "recurring",
+      "benefit": {
+        "en": "Yearly scholarship for tuition and books",
+        "mr": "शिक्षण व पुस्तकांसाठी वार्षिक शिष्यवृत्ती"
+      },
+      "annualValueINR": 50000,
+      "annualValueIsEstimate": true,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "incomeCertificate",
+        "collegeDocuments",
+        "bankAccount"
+      ],
+      "applySteps": {
+        "en": [
+          "Take admission in an AICTE-approved technical course",
+          "Apply on the National Scholarship Portal within the window",
+          "Renew each year of the course"
+        ],
+        "mr": [
+          "एआयसीटीई मान्यताप्राप्त तांत्रिक अभ्यासक्रमाला प्रवेश घ्या",
+          "मुदतीत राष्ट्रीय शिष्यवृत्ती संकेतस्थळावर अर्ज करा",
+          "अभ्यासक्रमाच्या प्रत्येक वर्षी नूतनीकरण करा"
+        ]
+      },
+      "eligibility": {
+        "occupation": [
+          "student"
+        ],
+        "gender": [
+          "female"
+        ],
+        "ageBand": [
+          "18to20",
+          "21to40"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
+      },
+      "department": {
+        "en": "All India Council for Technical Education",
+        "mr": "अखिल भारतीय तंत्रशिक्षण परिषद"
+      },
+      "helpline": null,
+      "officialUrl": "https://scholarships.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on scholarships.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी scholarships.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "scholarship",
+        "student",
+        "women",
+        "estimate"
+      ]
     }
   ]
 }

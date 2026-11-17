@@ -7,35 +7,135 @@
       "chipColor": "coral",
       "status": "active",
       "lastVerified": null,
-      "short": { "en": "Niradhar Anudan Yojana", "mr": "निराधार अनुदान योजना" },
-      "name": { "en": "Sanjay Gandhi Niradhar Anudan Yojana", "mr": "संजय गांधी निराधार अनुदान योजना" },
+      "short": {
+        "en": "Niradhar Anudan Yojana",
+        "mr": "निराधार अनुदान योजना"
+      },
+      "name": {
+        "en": "Sanjay Gandhi Niradhar Anudan Yojana",
+        "mr": "संजय गांधी निराधार अनुदान योजना"
+      },
       "summary": {
         "en": "Monthly pension for destitute and single women, widows and others without support.",
         "mr": "निराधार व एकल महिला, विधवा आणि आधार नसलेल्यांना दर महिना निवृत्ती वेतन."
       },
       "benefitType": "recurring",
-      "benefit": { "en": "₹1,500 every month", "mr": "दर महिना ₹१,५००" },
+      "benefit": {
+        "en": "₹1,500 every month",
+        "mr": "दर महिना ₹१,५००"
+      },
       "annualValueINR": 18000,
       "applicationDeadline": null,
       "applicationMode": "offline",
-      "documentsRequired": ["incomeCertificate", "ageProof", "bankAccount"],
+      "documentsRequired": [
+        "incomeCertificate",
+        "ageProof",
+        "bankAccount"
+      ],
       "applySteps": {
-        "en": ["Get an income certificate and age proof", "Fill the form at your Tehsil / Setu centre", "Submit with bank details and track approval"],
-        "mr": ["उत्पन्न दाखला व वयाचा पुरावा मिळवा", "तहसील / सेतू केंद्रावर अर्ज भरा", "बँक तपशिलासह अर्ज द्या व मंजुरी तपासा"]
+        "en": [
+          "Get an income certificate and age proof",
+          "Fill the form at your Tehsil / Setu centre",
+          "Submit with bank details and track approval"
+        ],
+        "mr": [
+          "उत्पन्न दाखला व वयाचा पुरावा मिळवा",
+          "तहसील / सेतू केंद्रावर अर्ज भरा",
+          "बँक तपशिलासह अर्ज द्या व मंजुरी तपासा"
+        ]
       },
       "eligibility": {
-        "ageBand": ["18to20", "21to40", "41to64"],
-        "incomeBand": ["below21k"],
-        "situations": ["widow"]
+        "ageBand": [
+          "18to20",
+          "21to40",
+          "41to64"
+        ],
+        "incomeBand": [
+          "below21k"
+        ],
+        "situations": [
+          "widow"
+        ]
       },
-      "department": { "en": "Special Assistance, Govt. of Maharashtra", "mr": "विशेष सहाय्य, महाराष्ट्र शासन" },
+      "department": {
+        "en": "Special Assistance, Govt. of Maharashtra",
+        "mr": "विशेष सहाय्य, महाराष्ट्र शासन"
+      },
       "helpline": null,
       "officialUrl": "https://aaplesarkar.mahaonline.gov.in",
       "sourceNote": {
         "en": "Indicative figures from the app's first content build — confirm on aaplesarkar.mahaonline.gov.in.",
         "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — aaplesarkar.mahaonline.gov.in वर खात्री करा."
       },
-      "tags": ["cash", "monthly", "pension", "widow"]
+      "tags": [
+        "cash",
+        "monthly",
+        "pension",
+        "widow"
+      ]
+    },
+    {
+      "id": "nfbs",
+      "category": "support",
+      "chipColor": "blue",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Family Benefit",
+        "mr": "कुटुंब लाभ"
+      },
+      "name": {
+        "en": "National Family Benefit Scheme",
+        "mr": "राष्ट्रीय कुटुंब लाभ योजना"
+      },
+      "summary": {
+        "en": "A one-time payment to a poor household when the main earning member dies.",
+        "mr": "कुटुंबातील प्रमुख कमावत्या व्यक्तीचा मृत्यू झाल्यास गरीब कुटुंबाला एकवेळ मदत."
+      },
+      "benefitType": "oneTime",
+      "benefit": {
+        "en": "One-time help after a death in the family",
+        "mr": "कुटुंबातील मृत्यूनंतर एकवेळ मदत"
+      },
+      "oneTimeValueINR": 20000,
+      "applicationDeadline": null,
+      "applicationMode": "offline",
+      "documentsRequired": [
+        "aadhaar",
+        "incomeCertificate",
+        "bankAccount"
+      ],
+      "applySteps": {
+        "en": [
+          "Apply at the Tehsil office within the time limit after the death",
+          "Give the death certificate and an income certificate",
+          "The amount is paid into the surviving member’s bank account"
+        ],
+        "mr": [
+          "मृत्यूनंतर मुदतीत तहसील कार्यालयात अर्ज करा",
+          "मृत्यू दाखला व उत्पन्नाचा दाखला द्या",
+          "रक्कम हयात सदस्याच्या बँक खात्यात जमा होते"
+        ]
+      },
+      "eligibility": {
+        "incomeBand": [
+          "below21k"
+        ]
+      },
+      "department": {
+        "en": "Social Justice & Special Assistance Dept, Govt. of Maharashtra",
+        "mr": "सामाजिक न्याय व विशेष सहाय्य विभाग, महाराष्ट्र शासन"
+      },
+      "helpline": null,
+      "officialUrl": "https://nsap.nic.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on nsap.nic.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी nsap.nic.in वर खात्री करा."
+      },
+      "tags": [
+        "cash",
+        "bereavement"
+      ]
     }
   ]
 }

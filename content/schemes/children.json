@@ -1,0 +1,274 @@
+{
+  "_note": "MajhaLabh scheme content — children. The filename must match every scheme’s `category` in this file. Schema: content/README.md. Verification status: content/COVERAGE.md.",
+  "schemes": [
+    {
+      "id": "lek_ladki",
+      "category": "children",
+      "chipColor": "coral",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Lek Ladki",
+        "mr": "लेक लाडकी"
+      },
+      "name": {
+        "en": "Lek Ladki Yojana",
+        "mr": "लेक लाडकी योजना"
+      },
+      "summary": {
+        "en": "Money paid in stages for a girl child born into a low-income family, up to the age of 18.",
+        "mr": "कमी उत्पन्न असलेल्या कुटुंबात जन्मलेल्या मुलीसाठी वयाच्या १८ पर्यंत टप्प्याटप्प्याने रक्कम."
+      },
+      "benefitType": "oneTime",
+      "benefit": {
+        "en": "Paid in stages up to age 18",
+        "mr": "वयाच्या १८ पर्यंत टप्प्यांत"
+      },
+      "oneTimeValueINR": 101000,
+      "applicationDeadline": null,
+      "applicationMode": "offline",
+      "documentsRequired": [
+        "aadhaar",
+        "bankAccount",
+        "rationCard",
+        "incomeCertificate"
+      ],
+      "applySteps": {
+        "en": [
+          "Register the birth and keep the yellow or orange ration card ready",
+          "Apply through the Anganwadi worker",
+          "Later instalments come as the girl reaches each school stage"
+        ],
+        "mr": [
+          "जन्माची नोंद करा व पिवळी किंवा केशरी शिधापत्रिका तयार ठेवा",
+          "अंगणवाडी सेविकेमार्फत अर्ज करा",
+          "मुलगी प्रत्येक शालेय टप्प्यावर पोहोचताच पुढचे हप्ते मिळतात"
+        ]
+      },
+      "eligibility": {
+        "gender": [
+          "female"
+        ],
+        "ageBand": [
+          "under18"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
+      },
+      "department": {
+        "en": "Women & Child Development Dept, Govt. of Maharashtra",
+        "mr": "महिला व बालविकास विभाग, महाराष्ट्र शासन"
+      },
+      "helpline": null,
+      "officialUrl": "https://womenchild.maharashtra.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on womenchild.maharashtra.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी womenchild.maharashtra.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "cash",
+        "girl-child"
+      ]
+    },
+    {
+      "id": "bal_sangopan",
+      "category": "children",
+      "chipColor": "sage",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Bal Sangopan",
+        "mr": "बाल संगोपन"
+      },
+      "name": {
+        "en": "Bal Sangopan Yojana",
+        "mr": "बाल संगोपन योजना"
+      },
+      "summary": {
+        "en": "A monthly allowance to the family raising a child who has lost a parent or whose parents cannot care for them.",
+        "mr": "आई-वडील गमावलेल्या किंवा त्यांचं संगोपन करू न शकणाऱ्या मुलाचा सांभाळ करणाऱ्या कुटुंबाला दरमहा भत्ता."
+      },
+      "benefitType": "recurring",
+      "benefit": {
+        "en": "Monthly allowance for the child",
+        "mr": "मुलासाठी दर महिना भत्ता"
+      },
+      "annualValueINR": 27000,
+      "annualValueIsEstimate": true,
+      "applicationDeadline": null,
+      "applicationMode": "offline",
+      "documentsRequired": [
+        "aadhaar",
+        "bankAccount",
+        "incomeCertificate"
+      ],
+      "applySteps": {
+        "en": [
+          "Apply through the District Women & Child Development Office",
+          "Give the child’s papers and proof of the family situation",
+          "The Child Welfare Committee decides on the case"
+        ],
+        "mr": [
+          "जिल्हा महिला व बालविकास कार्यालयात अर्ज करा",
+          "मुलाची कागदपत्रं व कौटुंबिक परिस्थितीचा पुरावा द्या",
+          "बाल कल्याण समिती निर्णय घेते"
+        ]
+      },
+      "eligibility": {
+        "ageBand": [
+          "under18"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
+      },
+      "department": {
+        "en": "Women & Child Development Dept, Govt. of Maharashtra",
+        "mr": "महिला व बालविकास विभाग, महाराष्ट्र शासन"
+      },
+      "helpline": null,
+      "officialUrl": "https://womenchild.maharashtra.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on womenchild.maharashtra.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी womenchild.maharashtra.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "cash",
+        "children",
+        "estimate"
+      ]
+    },
+    {
+      "id": "pm_poshan",
+      "category": "children",
+      "chipColor": "blue",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "School meal",
+        "mr": "शालेय पोषण आहार"
+      },
+      "name": {
+        "en": "PM POSHAN — Pradhan Mantri Poshan Shakti Nirman",
+        "mr": "पीएम पोषण — प्रधानमंत्री पोषण शक्ती निर्माण"
+      },
+      "summary": {
+        "en": "A cooked midday meal every school day for children in government and aided schools.",
+        "mr": "सरकारी व अनुदानित शाळांतील मुलांना प्रत्येक शालेय दिवशी शिजवलेलं माध्यान्ह भोजन."
+      },
+      "benefitType": "cover",
+      "benefit": {
+        "en": "A cooked meal every school day",
+        "mr": "प्रत्येक शालेय दिवशी शिजवलेलं जेवण"
+      },
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar"
+      ],
+      "applySteps": {
+        "en": [
+          "No application is needed if the child attends a covered school",
+          "The meal is served at school every working day",
+          "Raise any complaint about quality with the head teacher"
+        ],
+        "mr": [
+          "समाविष्ट शाळेत मूल जात असल्यास अर्जाची गरज नाही",
+          "प्रत्येक कामकाजाच्या दिवशी शाळेत जेवण दिलं जातं",
+          "दर्जाबाबत तक्रार मुख्याध्यापकांकडे मांडा"
+        ]
+      },
+      "eligibility": {
+        "ageBand": [
+          "under18"
+        ],
+        "occupation": [
+          "student"
+        ]
+      },
+      "department": {
+        "en": "School Education Dept, Govt. of Maharashtra",
+        "mr": "शालेय शिक्षण विभाग, महाराष्ट्र शासन"
+      },
+      "helpline": null,
+      "officialUrl": "https://pmposhan.education.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on pmposhan.education.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी pmposhan.education.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "food",
+        "children",
+        "in-kind"
+      ]
+    },
+    {
+      "id": "icds_nutrition",
+      "category": "children",
+      "chipColor": "coral",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Anganwadi nutrition",
+        "mr": "अंगणवाडी पोषण"
+      },
+      "name": {
+        "en": "Integrated Child Development Services — Supplementary Nutrition",
+        "mr": "एकात्मिक बाल विकास सेवा — पूरक पोषण आहार"
+      },
+      "summary": {
+        "en": "Take-home rations and hot food at the Anganwadi for small children and for mothers who are pregnant or feeding.",
+        "mr": "लहान मुलं आणि गरोदर व स्तनदा मातांसाठी अंगणवाडीत घरी नेण्याचा आहार व गरम जेवण."
+      },
+      "benefitType": "cover",
+      "benefit": {
+        "en": "Supplementary nutrition at the Anganwadi",
+        "mr": "अंगणवाडीत पूरक पोषण आहार"
+      },
+      "applicationDeadline": null,
+      "applicationMode": "offline",
+      "documentsRequired": [
+        "aadhaar"
+      ],
+      "applySteps": {
+        "en": [
+          "Register the child or the mother at your Anganwadi centre",
+          "Collect the take-home ration on the days it is given out",
+          "Growth is weighed and recorded at the centre"
+        ],
+        "mr": [
+          "तुमच्या अंगणवाडी केंद्रावर मूल किंवा मातेची नोंदणी करा",
+          "वाटपाच्या दिवशी घरी नेण्याचा आहार घ्या",
+          "केंद्रावर वाढीचं वजन घेऊन नोंद ठेवली जाते"
+        ]
+      },
+      "eligibility": {
+        "ageBand": [
+          "under18"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
+      },
+      "department": {
+        "en": "Women & Child Development Dept, Govt. of Maharashtra",
+        "mr": "महिला व बालविकास विभाग, महाराष्ट्र शासन"
+      },
+      "helpline": null,
+      "officialUrl": "https://womenchild.maharashtra.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on womenchild.maharashtra.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी womenchild.maharashtra.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "food",
+        "children",
+        "in-kind"
+      ]
+    }
+  ]
+}

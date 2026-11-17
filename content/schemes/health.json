@@ -7,33 +7,253 @@
       "chipColor": "sage",
       "status": "active",
       "lastVerified": null,
-      "short": { "en": "Ayushman Bharat", "mr": "आयुष्मान भारत" },
-      "name": { "en": "Ayushman Bharat PM-JAY & Mahatma Phule Jan Arogya Yojana", "mr": "आयुष्मान भारत पीएम-जेएवाय व महात्मा फुले जन आरोग्य योजना" },
+      "short": {
+        "en": "Ayushman Bharat",
+        "mr": "आयुष्मान भारत"
+      },
+      "name": {
+        "en": "Ayushman Bharat PM-JAY & Mahatma Phule Jan Arogya Yojana",
+        "mr": "आयुष्मान भारत पीएम-जेएवाय व महात्मा फुले जन आरोग्य योजना"
+      },
       "summary": {
         "en": "Cashless hospital treatment cover for the whole family at empanelled hospitals.",
         "mr": "संपूर्ण कुटुंबासाठी नोंदणीकृत रुग्णालयांत कॅशलेस उपचार संरक्षण."
       },
       "benefitType": "cover",
-      "benefit": { "en": "Up to ₹5 lakh cover per year", "mr": "दरवर्षी ₹५ लाखांपर्यंत संरक्षण" },
+      "benefit": {
+        "en": "Up to ₹5 lakh cover per year",
+        "mr": "दरवर्षी ₹५ लाखांपर्यंत संरक्षण"
+      },
       "coverValueINR": 500000,
       "applicationDeadline": null,
       "applicationMode": "offline",
-      "documentsRequired": ["rationCard", "aadhaar"],
+      "documentsRequired": [
+        "rationCard",
+        "aadhaar"
+      ],
       "applySteps": {
-        "en": ["Check eligibility with your ration card / Aadhaar", "Get your Ayushman card made at a hospital or CSC", "Show the card at any empanelled hospital for cashless care"],
-        "mr": ["शिधापत्रिका / आधारद्वारे पात्रता तपासा", "रुग्णालय किंवा सीएससीमध्ये आयुष्मान कार्ड काढा", "कोणत्याही नोंदणीकृत रुग्णालयात कार्ड दाखवून कॅशलेस उपचार घ्या"]
+        "en": [
+          "Check eligibility with your ration card / Aadhaar",
+          "Get your Ayushman card made at a hospital or CSC",
+          "Show the card at any empanelled hospital for cashless care"
+        ],
+        "mr": [
+          "शिधापत्रिका / आधारद्वारे पात्रता तपासा",
+          "रुग्णालय किंवा सीएससीमध्ये आयुष्मान कार्ड काढा",
+          "कोणत्याही नोंदणीकृत रुग्णालयात कार्ड दाखवून कॅशलेस उपचार घ्या"
+        ]
       },
       "eligibility": {
-        "incomeBand": ["below21k", "21kTo2_5L"]
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
       },
-      "department": { "en": "Public Health Dept, Govt. of Maharashtra", "mr": "सार्वजनिक आरोग्य विभाग, महाराष्ट्र शासन" },
+      "department": {
+        "en": "Public Health Dept, Govt. of Maharashtra",
+        "mr": "सार्वजनिक आरोग्य विभाग, महाराष्ट्र शासन"
+      },
       "helpline": null,
       "officialUrl": "https://www.jeevandayee.gov.in",
       "sourceNote": {
         "en": "Indicative figures from the app's first content build — confirm on jeevandayee.gov.in.",
         "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — jeevandayee.gov.in वर खात्री करा."
       },
-      "tags": ["health", "insurance", "family", "cashless"]
+      "tags": [
+        "health",
+        "insurance",
+        "family",
+        "cashless"
+      ]
+    },
+    {
+      "id": "pmjjby",
+      "category": "health",
+      "chipColor": "coral",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Life cover (PMJJBY)",
+        "mr": "जीवन विमा (पीएमजेजेबीवाय)"
+      },
+      "name": {
+        "en": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+        "mr": "प्रधानमंत्री जीवन ज्योती विमा योजना"
+      },
+      "summary": {
+        "en": "Life insurance for a very small yearly premium, paid to your family if you die.",
+        "mr": "अत्यल्प वार्षिक हप्त्यात जीवन विमा; मृत्यूनंतर रक्कम कुटुंबाला मिळते."
+      },
+      "benefitType": "cover",
+      "benefit": {
+        "en": "Life cover for a small yearly premium",
+        "mr": "अल्प वार्षिक हप्त्यात जीवन विमा"
+      },
+      "coverValueINR": 200000,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "bankAccount"
+      ],
+      "applySteps": {
+        "en": [
+          "Ask your bank to enrol you — it is linked to your savings account",
+          "Allow the small premium to be auto-debited each year",
+          "Tell your family the policy exists and who the nominee is"
+        ],
+        "mr": [
+          "तुमच्या बँकेला नोंदणी करायला सांगा — ती बचत खात्याशी जोडलेली असते",
+          "दरवर्षी अल्प हप्ता आपोआप वजा होऊ द्या",
+          "ही योजना आहे व वारस कोण आहे हे कुटुंबाला सांगा"
+        ]
+      },
+      "eligibility": {
+        "ageBand": [
+          "18to20",
+          "21to40",
+          "41to64"
+        ]
+      },
+      "department": {
+        "en": "Dept of Financial Services, Govt. of India",
+        "mr": "वित्तीय सेवा विभाग, भारत सरकार"
+      },
+      "helpline": null,
+      "officialUrl": "https://jansuraksha.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on jansuraksha.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी jansuraksha.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "insurance",
+        "life"
+      ]
+    },
+    {
+      "id": "pmsby",
+      "category": "health",
+      "chipColor": "blue",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Accident cover (PMSBY)",
+        "mr": "अपघात विमा (पीएमएसबीवाय)"
+      },
+      "name": {
+        "en": "Pradhan Mantri Suraksha Bima Yojana",
+        "mr": "प्रधानमंत्री सुरक्षा विमा योजना"
+      },
+      "summary": {
+        "en": "Accident insurance for a very small yearly premium, covering death or permanent disability.",
+        "mr": "अत्यल्प वार्षिक हप्त्यात अपघात विमा; मृत्यू किंवा कायमचं अपंगत्व यासाठी."
+      },
+      "benefitType": "cover",
+      "benefit": {
+        "en": "Accident cover for a small yearly premium",
+        "mr": "अल्प वार्षिक हप्त्यात अपघात विमा"
+      },
+      "coverValueINR": 200000,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "bankAccount"
+      ],
+      "applySteps": {
+        "en": [
+          "Ask your bank to enrol you against your savings account",
+          "Allow the small premium to be auto-debited each year",
+          "Keep the nominee details up to date"
+        ],
+        "mr": [
+          "बचत खात्यावर नोंदणी करायला बँकेला सांगा",
+          "दरवर्षी अल्प हप्ता आपोआप वजा होऊ द्या",
+          "वारसाची माहिती अद्ययावत ठेवा"
+        ]
+      },
+      "eligibility": {
+        "ageBand": [
+          "18to20",
+          "21to40",
+          "41to64"
+        ]
+      },
+      "department": {
+        "en": "Dept of Financial Services, Govt. of India",
+        "mr": "वित्तीय सेवा विभाग, भारत सरकार"
+      },
+      "helpline": null,
+      "officialUrl": "https://jansuraksha.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on jansuraksha.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी jansuraksha.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "insurance",
+        "accident"
+      ]
+    },
+    {
+      "id": "rbsk_child_health",
+      "category": "health",
+      "chipColor": "sage",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Child health check",
+        "mr": "बाल आरोग्य तपासणी"
+      },
+      "name": {
+        "en": "Rashtriya Bal Swasthya Karyakram",
+        "mr": "राष्ट्रीय बाल स्वास्थ्य कार्यक्रम"
+      },
+      "summary": {
+        "en": "Free health screening and treatment for children through schools and Anganwadis.",
+        "mr": "शाळा व अंगणवाड्यांमार्फत मुलांची मोफत आरोग्य तपासणी व उपचार."
+      },
+      "benefitType": "cover",
+      "benefit": {
+        "en": "Free screening and treatment",
+        "mr": "मोफत तपासणी व उपचार"
+      },
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar"
+      ],
+      "applySteps": {
+        "en": [
+          "Screening happens at the school or Anganwadi — ask the teacher when",
+          "If a problem is found you are referred to a district hospital",
+          "Treatment under the programme is free"
+        ],
+        "mr": [
+          "तपासणी शाळेत किंवा अंगणवाडीत होते — शिक्षकांना विचारा",
+          "काही आढळल्यास जिल्हा रुग्णालयात पाठवलं जातं",
+          "या कार्यक्रमांतर्गत उपचार मोफत आहेत"
+        ]
+      },
+      "eligibility": {
+        "ageBand": [
+          "under18"
+        ]
+      },
+      "department": {
+        "en": "Public Health Dept, Govt. of Maharashtra",
+        "mr": "सार्वजनिक आरोग्य विभाग, महाराष्ट्र शासन"
+      },
+      "helpline": null,
+      "officialUrl": "https://nhm.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on nhm.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी nhm.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "health",
+        "children",
+        "in-kind"
+      ]
     }
   ]
 }

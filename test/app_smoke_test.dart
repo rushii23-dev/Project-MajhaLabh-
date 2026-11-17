@@ -29,7 +29,7 @@ void main() {
     // in a fake-async zone that is gone, so awaiting a disk erase would queue
     // behind Futures that can never complete.
     app.resetInMemory();
-    app.lang = 'mr';
+    app.lang = 'en';
   });
 
   Future<void> boot(WidgetTester tester) async {
@@ -37,13 +37,21 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  /// The app opens on the story, not on a language question. Picking a
-  /// language is a tap on the corner pill, and skipping is available from
-  /// every slide — which is also the fastest way through it in a test.
+  /// The app opens on the welcome screen in English, with no language control
+  /// on it at all — that moved to Settings and the profile screen.
+  /// "Continue without an account" is the way on, and the fastest route
+  /// through in a test.
+  ///
+  /// [language] is still named here because most callers want English and say
+  /// so; anything else is set on the state, which is what the real language
+  /// controls do once the user reaches them.
   Future<void> toDetails(WidgetTester tester, String language) async {
-    await tester.tap(find.text(language));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(app.t('Skip', 'वगळा')));
+    if (language != 'English') {
+      app.setLang('mr');
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.text(
+        app.t('Continue without an account', 'खात्याशिवाय पुढे जा')));
     await tester.pumpAndSettle();
   }
 
@@ -155,34 +163,37 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('boots straight into the story', (tester) async {
+  testWidgets('boots onto the welcome screen', (tester) async {
       await boot(tester);
-      // No language gate. It opens in Marathi on the first slide, with the
-      // other language one tap away in the corner.
-      expect(find.text('रमेश दोन एकर शेती करतो.'), findsOneWidget);
-      expect(find.text('English'), findsOneWidget,
-          reason: 'the switch names the language you would move to');
-      expect(find.text('वगळा'), findsOneWidget,
-          reason: 'skip must be reachable from the very first screen');
+      // English, and no language control: the first screen says what the app
+      // is before it asks anything, including which language to say it in.
+      expect(find.text('MajhaLabh'), findsOneWidget);
+      expect(find.text('माझा लाभ'), findsOneWidget,
+          reason: 'the Devanagari name belongs to the wordmark, not to a '
+              'language setting');
+      expect(find.text('Find what is already yours.'), findsOneWidget);
+      expect(find.text('EN'), findsNothing,
+          reason: 'no language toggle on the welcome screen');
+      expect(find.text('मर'), findsNothing);
+
+      // Both doors, and neither hidden behind the other.
+      expect(find.text('Sign in with Google'), findsOneWidget);
+      expect(find.text('Continue without an account'), findsOneWidget,
+          reason: 'the app must be enterable without an account, always');
       expect(tester.takeException(), isNull);
     });
 
-  testWidgets('intro → details → onboarding', (tester) async {
+  testWidgets('welcome → details → onboarding', (tester) async {
       await boot(tester);
 
-      // Already Marathi, without anyone having been asked. Switching to
-      // English and back must leave the story running, not restart anything.
-      await tester.tap(find.text('English'));
+      // Marathi is still a whole app, not a veneer: once the language is
+      // switched, every screen from the welcome onwards is in it.
+      app.setLang('mr');
       await tester.pumpAndSettle();
-      expect(find.text('Ramesh farms two acres.'), findsOneWidget);
-      await tester.tap(find.text('मराठी'));
-      await tester.pumpAndSettle();
+      expect(find.text('खात्याशिवाय पुढे जा'), findsOneWidget);
+      expect(find.text('जे आधीच तुमचं आहे ते शोधा.'), findsOneWidget);
 
-      // Skip is on the very first slide, so nobody is ever trapped.
-      expect(find.text('वगळा'), findsOneWidget);
-      expect(find.text('रमेश दोन एकर शेती करतो.'), findsOneWidget);
-
-      await tester.tap(find.text('वगळा'));
+      await tester.tap(find.text('खात्याशिवाय पुढे जा'));
       await tester.pumpAndSettle();
 
       // The details form, and the promise it exists to make.
@@ -197,22 +208,27 @@ void main() {
       expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the intro can be paged through to the end', (tester) async {
+  testWidgets('the welcome screen carries the trust beats and lets you in',
+      (tester) async {
     await boot(tester);
-    await tester.tap(find.text('English'));
+
+    // The two claims the whole design rests on, said before anything is asked.
+    expect(find.text('Nothing leaves this phone'), findsOneWidget);
+    expect(find.text('Works offline'), findsOneWidget);
+    expect(find.textContaining('never required'), findsOneWidget,
+        reason: 'the screen must say in words that signing in is optional');
+
+    // Google is offered, but no provider is wired into this build, so tapping
+    // it must explain itself rather than dead-end or throw.
+    expect(find.text('Sign in with Google'), findsOneWidget);
+    await tester.tap(find.text('Sign in with Google'));
     await tester.pumpAndSettle();
+    expect(find.text('Your details'), findsNothing,
+        reason: 'a failed sign-in must not carry the user forward');
+    expect(find.textContaining('not set up'), findsOneWidget);
+    expect(tester.takeException(), isNull);
 
-    for (var i = 0; i < 3; i++) {
-      expect(find.text('Skip'), findsOneWidget, reason: 'skip missing on slide $i');
-      await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
-    }
-    // Last slide carries the trust beats and the start button.
-    expect(find.textContaining('Free, private'), findsOneWidget);
-    expect(find.textContaining('stay on this phone'), findsOneWidget);
-    expect(find.text('Get started'), findsOneWidget);
-
-    await tester.tap(find.text('Get started'));
+    await tester.tap(find.text('Continue without an account'));
     await tester.pumpAndSettle();
     expect(find.text('Your details'), findsOneWidget);
     expect(app.hasSeenIntro, isTrue);
@@ -319,11 +335,9 @@ void main() {
 
     await boot(tester);
     expect(tester.takeException(), isNull,
-        reason: 'the language screen broke at 200% text scale');
+        reason: 'the welcome screen broke at 200% text scale');
 
-    await tapAt('English', 'the first intro slide');
-    await tapAt('Next', 'the second intro slide');
-    await tapAt('Skip', 'the details form');
+    await tapAt('Continue without an account', 'the details form');
 
     // The details form is the longest single screen in the app — a text field,
     // a picker and a chip row — so it is the one most likely to overflow once
