@@ -7,34 +7,198 @@
       "chipColor": "sage",
       "status": "active",
       "lastVerified": null,
-      "short": { "en": "Shravanbal Pension", "mr": "श्रावणबाळ निवृत्ती वेतन" },
-      "name": { "en": "Shravanbal Seva Rajya Nivrutti Vetan Yojana", "mr": "श्रावणबाळ सेवा राज्य निवृत्ती वेतन योजना" },
+      "short": {
+        "en": "Shravanbal Pension",
+        "mr": "श्रावणबाळ निवृत्ती वेतन"
+      },
+      "name": {
+        "en": "Shravanbal Seva Rajya Nivrutti Vetan Yojana",
+        "mr": "श्रावणबाळ सेवा राज्य निवृत्ती वेतन योजना"
+      },
       "summary": {
         "en": "Monthly old-age pension for senior citizens from low-income families.",
         "mr": "कमी उत्पन्न कुटुंबातील ज्येष्ठ नागरिकांना दर महिना वृद्धापकाळ निवृत्ती वेतन."
       },
       "benefitType": "recurring",
-      "benefit": { "en": "₹1,500 every month", "mr": "दर महिना ₹१,५००" },
+      "benefit": {
+        "en": "₹1,500 every month",
+        "mr": "दर महिना ₹१,५००"
+      },
       "annualValueINR": 18000,
       "applicationDeadline": null,
       "applicationMode": "offline",
-      "documentsRequired": ["ageProof", "incomeCertificate", "bankAccount"],
+      "documentsRequired": [
+        "ageProof",
+        "incomeCertificate",
+        "bankAccount"
+      ],
       "applySteps": {
-        "en": ["Get age proof and an income certificate", "Apply at your Tehsil / Setu centre", "Link your bank account and track approval"],
-        "mr": ["वयाचा पुरावा व उत्पन्न दाखला मिळवा", "तहसील / सेतू केंद्रावर अर्ज करा", "बँक खातं जोडा व मंजुरी तपासा"]
+        "en": [
+          "Get age proof and an income certificate",
+          "Apply at your Tehsil / Setu centre",
+          "Link your bank account and track approval"
+        ],
+        "mr": [
+          "वयाचा पुरावा व उत्पन्न दाखला मिळवा",
+          "तहसील / सेतू केंद्रावर अर्ज करा",
+          "बँक खातं जोडा व मंजुरी तपासा"
+        ]
       },
       "eligibility": {
-        "ageBand": ["65plus"],
-        "incomeBand": ["below21k"]
+        "ageBand": [
+          "65plus"
+        ],
+        "incomeBand": [
+          "below21k"
+        ]
       },
-      "department": { "en": "Special Assistance, Govt. of Maharashtra", "mr": "विशेष सहाय्य, महाराष्ट्र शासन" },
+      "department": {
+        "en": "Special Assistance, Govt. of Maharashtra",
+        "mr": "विशेष सहाय्य, महाराष्ट्र शासन"
+      },
       "helpline": null,
       "officialUrl": "https://aaplesarkar.mahaonline.gov.in",
       "sourceNote": {
         "en": "Indicative figures from the app's first content build — confirm on aaplesarkar.mahaonline.gov.in.",
         "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — aaplesarkar.mahaonline.gov.in वर खात्री करा."
       },
-      "tags": ["cash", "monthly", "pension", "seniors"]
+      "tags": [
+        "cash",
+        "monthly",
+        "pension",
+        "seniors"
+      ]
+    },
+    {
+      "id": "atal_pension",
+      "category": "seniors",
+      "chipColor": "blue",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Atal Pension Yojana",
+        "mr": "अटल निवृत्ती वेतन योजना"
+      },
+      "name": {
+        "en": "Atal Pension Yojana",
+        "mr": "अटल पेन्शन योजना"
+      },
+      "summary": {
+        "en": "A contributory pension for workers in the unorganised sector, paid monthly after 60.",
+        "mr": "असंघटित क्षेत्रातील कामगारांसाठी वर्गणीवर आधारित निवृत्ती वेतन, ६० नंतर दर महिना."
+      },
+      "benefitType": "recurring",
+      "benefit": {
+        "en": "A fixed monthly pension after 60",
+        "mr": "६० नंतर ठरावीक मासिक निवृत्ती वेतन"
+      },
+      "annualValueINR": 12000,
+      "annualValueIsEstimate": true,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "bankAccount"
+      ],
+      "applySteps": {
+        "en": [
+          "Ask your bank or post office to open an APY account",
+          "Choose the pension amount you want and pay the contribution",
+          "The pension begins at 60"
+        ],
+        "mr": [
+          "तुमच्या बँकेत किंवा पोस्टात एपीवाय खातं उघडा",
+          "हवी ती निवृत्ती वेतनाची रक्कम निवडा व वर्गणी भरा",
+          "वयाच्या ६० व्या वर्षी निवृत्ती वेतन सुरू होतं"
+        ]
+      },
+      "eligibility": {
+        "ageBand": [
+          "21to40",
+          "41to64"
+        ],
+        "occupation": [
+          "working",
+          "farmer"
+        ]
+      },
+      "department": {
+        "en": "Dept of Financial Services, Govt. of India",
+        "mr": "वित्तीय सेवा विभाग, भारत सरकार"
+      },
+      "helpline": null,
+      "officialUrl": "https://npscra.nsdl.co.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on npscra.nsdl.co.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी npscra.nsdl.co.in वर खात्री करा."
+      },
+      "tags": [
+        "pension",
+        "seniors",
+        "estimate"
+      ]
+    },
+    {
+      "id": "ayushman_seniors",
+      "category": "seniors",
+      "chipColor": "coral",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Ayushman (70+)",
+        "mr": "आयुष्मान (७०+)"
+      },
+      "name": {
+        "en": "Ayushman Bharat PM-JAY cover for senior citizens aged 70 and above",
+        "mr": "७० व त्यावरील ज्येष्ठ नागरिकांसाठी आयुष्मान भारत पीएम-जय कवच"
+      },
+      "summary": {
+        "en": "The same ₹5 lakh family hospital cover, opened to everyone aged 70 and above whatever the family income. It is not an extra ₹5 lakh on top.",
+        "mr": "तेच ₹५ लाखांचं कौटुंबिक रुग्णालय कवच, कुटुंबाचं उत्पन्न कितीही असो, ७० व त्यावरील सर्वांना खुलं. हे वरून आणखी ₹५ लाख नाहीत."
+      },
+      "benefitType": "cover",
+      "benefit": {
+        "en": "Hospital cover, whatever your income",
+        "mr": "उत्पन्न कितीही असो, रुग्णालय कवच"
+      },
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "ageProof"
+      ],
+      "applySteps": {
+        "en": [
+          "Check your eligibility on the PM-JAY portal or at a hospital help desk",
+          "Get the Ayushman card made with Aadhaar and age proof",
+          "Show the card at an empanelled hospital — treatment is cashless"
+        ],
+        "mr": [
+          "पीएम-जय संकेतस्थळावर किंवा रुग्णालयाच्या मदत कक्षात पात्रता तपासा",
+          "आधार व वयाच्या पुराव्यासह आयुष्मान कार्ड काढा",
+          "संलग्न रुग्णालयात कार्ड दाखवा — उपचार कॅशलेस आहेत"
+        ]
+      },
+      "eligibility": {
+        "ageBand": [
+          "65plus"
+        ]
+      },
+      "department": {
+        "en": "National Health Authority, Govt. of India",
+        "mr": "राष्ट्रीय आरोग्य प्राधिकरण, भारत सरकार"
+      },
+      "helpline": null,
+      "officialUrl": "https://pmjay.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on pmjay.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी pmjay.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "health",
+        "seniors",
+        "insurance"
+      ]
     }
   ]
 }

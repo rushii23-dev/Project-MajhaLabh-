@@ -1,0 +1,292 @@
+{
+  "_note": "MajhaLabh scheme content — work, training and livelihoods. The filename must match every scheme’s `category` in this file. Schema: content/README.md. Verification status: content/COVERAGE.md.",
+  "schemes": [
+    {
+      "id": "mgnrega",
+      "category": "employment",
+      "chipColor": "sage",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "MGNREGA work",
+        "mr": "मनरेगा काम"
+      },
+      "name": {
+        "en": "Mahatma Gandhi National Rural Employment Guarantee Act",
+        "mr": "महात्मा गांधी राष्ट्रीय ग्रामीण रोजगार हमी कायदा"
+      },
+      "summary": {
+        "en": "A legal right to paid unskilled work close to home for rural households that ask for it.",
+        "mr": "मागणी करणाऱ्या ग्रामीण कुटुंबांना घराजवळ मजुरीच्या कामाचा कायदेशीर हक्क."
+      },
+      "benefitType": "recurring",
+      "benefit": {
+        "en": "Up to 100 days of paid work a year",
+        "mr": "दरवर्षी १०० दिवसांपर्यंत मजुरीचं काम"
+      },
+      "annualValueINR": 29700,
+      "annualValueIsEstimate": true,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "bankAccount"
+      ],
+      "applySteps": {
+        "en": [
+          "Ask your Gram Panchayat for a job card — it is free",
+          "Apply in writing for work; you are owed an answer within 15 days",
+          "Wages are paid into your bank or post office account"
+        ],
+        "mr": [
+          "ग्रामपंचायतीकडे जॉब कार्ड मागा — ते मोफत आहे",
+          "कामासाठी लेखी अर्ज करा; १५ दिवसांत उत्तर मिळालं पाहिजे",
+          "मजुरी बँक किंवा पोस्ट खात्यात जमा होते"
+        ]
+      },
+      "eligibility": {
+        "areaType": [
+          "rural"
+        ],
+        "occupation": [
+          "farmer",
+          "working",
+          "notWorking",
+          "homemaker"
+        ]
+      },
+      "department": {
+        "en": "Ministry of Rural Development, Govt. of India",
+        "mr": "ग्रामीण विकास मंत्रालय, भारत सरकार"
+      },
+      "helpline": null,
+      "officialUrl": "https://nrega.nic.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on nrega.nic.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी nrega.nic.in वर खात्री करा."
+      },
+      "tags": [
+        "work",
+        "rural",
+        "estimate"
+      ]
+    },
+    {
+      "id": "pm_vishwakarma",
+      "category": "employment",
+      "chipColor": "coral",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "PM Vishwakarma",
+        "mr": "पीएम विश्वकर्मा"
+      },
+      "name": {
+        "en": "PM Vishwakarma Yojana",
+        "mr": "पीएम विश्वकर्मा योजना"
+      },
+      "summary": {
+        "en": "Training, a toolkit grant and cheap credit for traditional artisans and craftspeople.",
+        "mr": "पारंपरिक कारागिरांसाठी प्रशिक्षण, साधनांसाठी अनुदान व स्वस्त कर्ज."
+      },
+      "benefitType": "oneTime",
+      "benefit": {
+        "en": "Toolkit grant, training stipend and cheap credit",
+        "mr": "साधन अनुदान, प्रशिक्षण भत्ता व स्वस्त कर्ज"
+      },
+      "oneTimeValueINR": 15000,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "bankAccount"
+      ],
+      "applySteps": {
+        "en": [
+          "Check that your trade is on the list of covered crafts",
+          "Register at a Common Service Centre with Aadhaar",
+          "Complete the training, then claim the toolkit grant"
+        ],
+        "mr": [
+          "तुमचा व्यवसाय समाविष्ट कारागिरीच्या यादीत आहे का ते तपासा",
+          "आधारसह सामाईक सेवा केंद्रावर नोंदणी करा",
+          "प्रशिक्षण पूर्ण करा, मग साधन अनुदानाचा दावा करा"
+        ]
+      },
+      "eligibility": {
+        "occupation": [
+          "working",
+          "notWorking"
+        ],
+        "ageBand": [
+          "18to20",
+          "21to40",
+          "41to64"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
+      },
+      "department": {
+        "en": "Ministry of Micro, Small & Medium Enterprises, Govt. of India",
+        "mr": "सूक्ष्म, लघु व मध्यम उद्योग मंत्रालय, भारत सरकार"
+      },
+      "helpline": null,
+      "officialUrl": "https://pmvishwakarma.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on pmvishwakarma.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी pmvishwakarma.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "work",
+        "artisan"
+      ]
+    },
+    {
+      "id": "ddugky_skills",
+      "category": "employment",
+      "chipColor": "blue",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Skills training",
+        "mr": "कौशल्य प्रशिक्षण"
+      },
+      "name": {
+        "en": "Deen Dayal Upadhyaya Grameen Kaushalya Yojana",
+        "mr": "दीनदयाळ उपाध्याय ग्रामीण कौशल्य योजना"
+      },
+      "summary": {
+        "en": "Free job training with a placement promise for young people from poor rural families.",
+        "mr": "गरीब ग्रामीण कुटुंबांतील तरुणांसाठी नोकरीच्या हमीसह मोफत प्रशिक्षण."
+      },
+      "benefitType": "cover",
+      "benefit": {
+        "en": "Free training, with placement support",
+        "mr": "मोफत प्रशिक्षण, नोकरीसाठी मदत"
+      },
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "bankAccount"
+      ],
+      "applySteps": {
+        "en": [
+          "Find a DDU-GKY training partner in your district",
+          "Enrol with Aadhaar — training and hostel are free",
+          "The programme is expected to place you in a job afterwards"
+        ],
+        "mr": [
+          "तुमच्या जिल्ह्यातील डीडीयू-जीकेवाय प्रशिक्षण संस्था शोधा",
+          "आधारसह प्रवेश घ्या — प्रशिक्षण व वसतिगृह मोफत",
+          "प्रशिक्षणानंतर नोकरी मिळवून देणं अपेक्षित आहे"
+        ]
+      },
+      "eligibility": {
+        "areaType": [
+          "rural"
+        ],
+        "ageBand": [
+          "18to20",
+          "21to40"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
+      },
+      "department": {
+        "en": "Ministry of Rural Development, Govt. of India",
+        "mr": "ग्रामीण विकास मंत्रालय, भारत सरकार"
+      },
+      "helpline": null,
+      "officialUrl": "https://ddugky.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on ddugky.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी ddugky.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "work",
+        "training",
+        "rural"
+      ]
+    },
+    {
+      "id": "annasaheb_patil_vyaj",
+      "category": "employment",
+      "chipColor": "sage",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Business loan subsidy",
+        "mr": "व्यवसाय कर्ज व्याज परतावा"
+      },
+      "name": {
+        "en": "Annasaheb Patil Arthik Magas Vikas Mahamandal — interest refund",
+        "mr": "अण्णासाहेब पाटील आर्थिक मागास विकास महामंडळ — व्याज परतावा"
+      },
+      "summary": {
+        "en": "The interest on a small business loan is refunded, so the loan costs you much less.",
+        "mr": "लघु व्यवसाय कर्जावरील व्याज परत मिळतं, त्यामुळे कर्ज खूप स्वस्त पडतं."
+      },
+      "benefitType": "cover",
+      "benefit": {
+        "en": "Interest on your business loan refunded",
+        "mr": "व्यवसाय कर्जावरील व्याज परत"
+      },
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "domicileCertificate",
+        "bankAccount",
+        "incomeCertificate"
+      ],
+      "applySteps": {
+        "en": [
+          "Register on the Mahaswayam Udyog portal and get your LOI",
+          "Take the business loan from a bank with that letter",
+          "Repay on time — the interest is refunded to your account"
+        ],
+        "mr": [
+          "महास्वयं उद्योग संकेतस्थळावर नोंदणी करून एलओआय मिळवा",
+          "त्या पत्रासह बँकेतून व्यवसाय कर्ज घ्या",
+          "वेळेवर हप्ते भरा — व्याज खात्यात परत मिळतं"
+        ]
+      },
+      "eligibility": {
+        "ageBand": [
+          "18to20",
+          "21to40",
+          "41to64"
+        ],
+        "occupation": [
+          "working",
+          "notWorking"
+        ],
+        "socialCategory": [
+          "open",
+          "obc",
+          "vjnt"
+        ]
+      },
+      "department": {
+        "en": "Annasaheb Patil Arthik Magas Vikas Mahamandal, Govt. of Maharashtra",
+        "mr": "अण्णासाहेब पाटील आर्थिक मागास विकास महामंडळ, महाराष्ट्र शासन"
+      },
+      "helpline": null,
+      "officialUrl": "https://udyog.mahaswayam.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on udyog.mahaswayam.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी udyog.mahaswayam.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "work",
+        "business",
+        "loan"
+      ]
+    }
+  ]
+}

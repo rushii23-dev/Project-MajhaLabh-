@@ -1,0 +1,70 @@
+# Builds the MajhaLabh APK in the cloud.
+#
+# There is no Android SDK on the development laptop, and installing one is a
+# multi-gigabyte download plus a licence nobody should click through on someone
+# else's behalf. GitHub's runners already have the SDK, a matching JDK and the
+# licences accepted, so the build happens there and the APK comes back as a
+# downloadable artifact.
+#
+# To get an APK:
+#   push to master, or open the Actions tab -> "Build APK" -> "Run workflow".
+#   When it finishes, download "majhalabh-apk" from the run's Artifacts.
+#
+# The release build is signed with Flutter's DEBUG key (see the TODO in
+# android/app/build.gradle.kts). That is enough to sideload onto a phone and
+# enough for a demo. It is NOT enough for the Play Store, and an app signed
+# with the debug key cannot later be updated by a properly signed build.
+
+name: Build APK
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # AGP 9 targets Java 17. The laptop has Java 26, which is part of why
+      # this builds here instead of there.
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.8
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # The content files are the app's brain, and a scheme with a missing
+      # Marathi line or an invented document key is a bug that only shows up in
+      # front of a user. The suite runs before anything is packaged.
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: majhalabh-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30

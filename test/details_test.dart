@@ -88,10 +88,10 @@ void main() {
           reason: 'a name is a courtesy — nobody is stopped at the door for '
               'declining to type one');
       // The fallback name follows the language rather than being frozen at
-      // install time, and Marathi is the default.
-      expect(app.profileName(app.active), 'माझी माहिती');
-      app.lang = 'en';
+      // install time. English is the default; switching must carry it over.
       expect(app.profileName(app.active), 'My details');
+      app.lang = 'mr';
+      expect(app.profileName(app.active), 'माझी माहिती');
     });
 
     test('an app with no details questions skips the form entirely', () {

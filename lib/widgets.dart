@@ -338,20 +338,28 @@ class SchemeCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: expired ? c.line2 : c.line),
         ),
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // The rail. Full height by design — it reads as the card being
-              // cut from a coloured sheet rather than as a decoration stuck on.
-              if (!expired)
-                Container(
-                    width: 8,
+        // A Stack, not an IntrinsicHeight row. The rail wants to be full
+        // height, which used to mean measuring the card's intrinsic height —
+        // but the money column contains a FittedBox, whose intrinsic height is
+        // its *unscaled* child, so the row was measured a pixel or two shorter
+        // than it paints and every card bled past its own bottom edge.
+        //
+        // Painted behind instead: the content sizes itself normally and the
+        // rail stretches to whatever that turns out to be.
+        child: Stack(
+          children: [
+            if (!expired)
+              Positioned(
+                left: 0,
+                top: 0,
+                bottom: 0,
+                width: 8,
+                child: DecoratedBox(
                     decoration:
                         BoxDecoration(gradient: c.chip(scheme.chipColor))),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 14, 8, 14),
+              ),
+            Padding(
+                  padding: EdgeInsets.fromLTRB(expired ? 14 : 22, 14, 8, 14),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -476,10 +484,8 @@ class SchemeCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -833,10 +839,26 @@ class HedgeStrip extends StatelessWidget {
 class SectionLabel extends StatelessWidget {
   final String text;
   final Widget? trailing;
-  const SectionLabel(this.text, {super.key, this.trailing});
+
+  /// A short colour bar before the title. Optional, and used to tell one
+  /// section of a long screen from the next at a glance — the settings page
+  /// is otherwise a wall of identical grey rows.
+  final Gradient? accent;
+  const SectionLabel(this.text, {super.key, this.trailing, this.accent});
   @override
   Widget build(BuildContext context) => Row(
         children: [
+          if (accent != null) ...[
+            Container(
+              width: 4,
+              height: 18,
+              decoration: BoxDecoration(
+                gradient: accent,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(width: 9),
+          ],
           Expanded(child: Text(text, style: AppText.heading(context, size: 17))),
           if (trailing != null) trailing!,
         ],

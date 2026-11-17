@@ -7,34 +7,211 @@
       "chipColor": "blue",
       "status": "active",
       "lastVerified": null,
-      "short": { "en": "Housing Yojana", "mr": "आवास योजना" },
-      "name": { "en": "PMAY-G / Ramai & Shabari Awas Yojana", "mr": "पीएमएवाय-जी / रमाई व शबरी आवास योजना" },
+      "short": {
+        "en": "Housing (rural)",
+        "mr": "घरकुल (ग्रामीण)"
+      },
+      "name": {
+        "en": "Pradhan Mantri Awas Yojana — Gramin",
+        "mr": "प्रधानमंत्री आवास योजना — ग्रामीण"
+      },
       "summary": {
-        "en": "One-time grant to build a pucca house for homeless or kaccha-house families.",
-        "mr": "बेघर किंवा कच्चे घर असलेल्या कुटुंबांना पक्कं घर बांधण्यासाठी एकवेळ अनुदान."
+        "en": "A one-time grant to build a pucca house for rural families living in a kaccha house.",
+        "mr": "कच्च्या घरात राहणाऱ्या ग्रामीण कुटुंबांना पक्कं घर बांधण्यासाठी एकवेळ अनुदान."
       },
       "benefitType": "oneTime",
-      "benefit": { "en": "Around ₹1.2 lakh+ to build a house", "mr": "घर बांधण्यासाठी सुमारे ₹१.२ लाख+" },
+      "benefit": {
+        "en": "Around ₹1.2 lakh+ to build a house",
+        "mr": "घर बांधण्यासाठी सुमारे ₹१.२ लाख+"
+      },
       "oneTimeValueINR": 120000,
       "applicationDeadline": null,
       "applicationMode": "offline",
-      "documentsRequired": ["aadhaar", "incomeCertificate", "houseProof"],
+      "documentsRequired": [
+        "aadhaar",
+        "incomeCertificate",
+        "houseProof"
+      ],
       "applySteps": {
-        "en": ["Ask your Gram Panchayat / ward office if your name is on the list", "Submit Aadhaar, income and land / house proof", "Track sanction and installment release"],
-        "mr": ["तुमचं नाव यादीत आहे का ते ग्रामपंचायत / प्रभाग कार्यालयात विचारा", "आधार, उत्पन्न व जागा / घराचा पुरावा द्या", "मंजुरी व हप्ते तपासा"]
+        "en": [
+          "Ask your Gram Panchayat / ward office if your name is on the list",
+          "Submit Aadhaar, income and land / house proof",
+          "Track sanction and installment release"
+        ],
+        "mr": [
+          "तुमचं नाव यादीत आहे का ते ग्रामपंचायत / प्रभाग कार्यालयात विचारा",
+          "आधार, उत्पन्न व जागा / घराचा पुरावा द्या",
+          "मंजुरी व हप्ते तपासा"
+        ]
       },
       "eligibility": {
-        "incomeBand": ["below21k", "21kTo2_5L"],
-        "situations": ["kacchaHouse"]
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ],
+        "situations": [
+          "kacchaHouse"
+        ],
+        "areaType": [
+          "rural"
+        ]
       },
-      "department": { "en": "Rural Development / Social Justice, Govt. of Maharashtra", "mr": "ग्रामविकास / सामाजिक न्याय, महाराष्ट्र शासन" },
+      "department": {
+        "en": "Rural Development / Social Justice, Govt. of Maharashtra",
+        "mr": "ग्रामविकास / सामाजिक न्याय, महाराष्ट्र शासन"
+      },
       "helpline": null,
       "officialUrl": "https://pmayg.nic.in",
       "sourceNote": {
-        "en": "Indicative figures from the app's first content build — the grant differs between PMAY-G, Ramai and Shabari, so confirm on pmayg.nic.in and with your Gram Panchayat.",
-        "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — पीएमएवाय-जी, रमाई व शबरीमध्ये अनुदान वेगळं आहे, pmayg.nic.in व ग्रामपंचायतीत खात्री करा."
+        "en": "Indicative details from the app’s content build — the grant differs between plain and hilly areas, so confirm on pmayg.nic.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — सपाट व डोंगराळ भागांसाठी अनुदान वेगळं आहे, अर्ज करण्यापूर्वी pmayg.nic.in वर खात्री करा."
       },
-      "tags": ["housing", "oneTime", "rural"]
+      "tags": [
+        "housing",
+        "oneTime",
+        "rural"
+      ]
+    },
+    {
+      "id": "pmay_urban",
+      "category": "housing",
+      "chipColor": "blue",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Housing (urban)",
+        "mr": "घरकुल (शहरी)"
+      },
+      "name": {
+        "en": "Pradhan Mantri Awas Yojana — Urban",
+        "mr": "प्रधानमंत्री आवास योजना — शहरी"
+      },
+      "summary": {
+        "en": "Help towards buying or building a house for families in towns and cities.",
+        "mr": "शहरांतील कुटुंबांना घर घेण्यासाठी किंवा बांधण्यासाठी मदत."
+      },
+      "benefitType": "oneTime",
+      "benefit": {
+        "en": "Grant or interest subsidy towards a house",
+        "mr": "घरासाठी अनुदान किंवा व्याज सवलत"
+      },
+      "oneTimeValueINR": 250000,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "incomeCertificate",
+        "bankAccount",
+        "houseProof"
+      ],
+      "applySteps": {
+        "en": [
+          "Check that your family does not already own a pucca house",
+          "Apply on the PMAY-Urban portal or at your municipal office",
+          "Track the application with the number you are given"
+        ],
+        "mr": [
+          "कुटुंबाच्या नावावर आधीच पक्कं घर नाही याची खात्री करा",
+          "पीएमएवाय-शहरी संकेतस्थळावर किंवा नगरपालिकेत अर्ज करा",
+          "मिळालेल्या क्रमांकाने अर्जाचा पाठपुरावा करा"
+        ]
+      },
+      "eligibility": {
+        "areaType": [
+          "urban"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L",
+          "2_5LTo8L"
+        ]
+      },
+      "department": {
+        "en": "Ministry of Housing & Urban Affairs, Govt. of India",
+        "mr": "गृहनिर्माण व शहरी व्यवहार मंत्रालय, भारत सरकार"
+      },
+      "helpline": null,
+      "officialUrl": "https://pmay-urban.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on pmay-urban.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी pmay-urban.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "housing",
+        "urban"
+      ]
+    },
+    {
+      "id": "ramai_awas",
+      "category": "housing",
+      "chipColor": "coral",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Ramai / Shabari Gharkul",
+        "mr": "रमाई / शबरी घरकुल"
+      },
+      "name": {
+        "en": "Ramai Awas Yojana (SC / Navbauddha) and Shabari Adivasi Gharkul Yojana (ST)",
+        "mr": "रमाई आवास योजना (अनुसूचित जाती / नवबौद्ध) व शबरी आदिवासी घरकुल योजना (अनुसूचित जमाती)"
+      },
+      "summary": {
+        "en": "A house for Scheduled Caste, Navbauddha or Scheduled Tribe families living in a kaccha house. Ramai covers SC and Navbauddha; Shabari covers ST.",
+        "mr": "कच्च्या घरात राहणाऱ्या अनुसूचित जाती, नवबौद्ध किंवा अनुसूचित जमातीच्या कुटुंबांसाठी घरकुल. रमाई — अनुसूचित जाती व नवबौद्ध; शबरी — अनुसूचित जमाती."
+      },
+      "benefitType": "oneTime",
+      "benefit": {
+        "en": "Grant towards building a house",
+        "mr": "घर बांधण्यासाठी अनुदान"
+      },
+      "oneTimeValueINR": 132000,
+      "applicationDeadline": null,
+      "applicationMode": "offline",
+      "documentsRequired": [
+        "aadhaar",
+        "casteCertificate",
+        "incomeCertificate",
+        "houseProof",
+        "bankAccount"
+      ],
+      "applySteps": {
+        "en": [
+          "Apply through your Gram Panchayat or municipal ward office",
+          "Give the caste certificate and proof of your present house",
+          "The grant is released in stages as building progresses"
+        ],
+        "mr": [
+          "ग्रामपंचायत किंवा नगरपालिका प्रभाग कार्यालयात अर्ज करा",
+          "जातीचा दाखला व सध्याच्या घराचा पुरावा द्या",
+          "बांधकामाच्या टप्प्यांनुसार अनुदान दिलं जातं"
+        ]
+      },
+      "eligibility": {
+        "socialCategory": [
+          "scst"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ],
+        "situations": [
+          "kacchaHouse"
+        ]
+      },
+      "department": {
+        "en": "Social Justice & Special Assistance Dept, Govt. of Maharashtra",
+        "mr": "सामाजिक न्याय व विशेष सहाय्य विभाग, महाराष्ट्र शासन"
+      },
+      "helpline": null,
+      "officialUrl": "https://rdd.maharashtra.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build. These are two separate schemes shown as one because the app asks a single “SC / ST” question — you can claim only the one for your category. Confirm which applies to you at your Gram Panchayat.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती. अॅप एकच “अनुसूचित जाती / जमाती” प्रश्न विचारत असल्याने या दोन वेगळ्या योजना एकत्र दाखवल्या आहेत — तुमच्या प्रवर्गाची एकच योजना मिळते. कोणती लागू होते ते ग्रामपंचायतीत विचारा."
+      },
+      "tags": [
+        "housing",
+        "scst"
+      ]
     }
   ]
 }

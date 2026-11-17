@@ -7,34 +7,197 @@
       "chipColor": "sage",
       "status": "active",
       "lastVerified": null,
-      "short": { "en": "Divyang Pension", "mr": "दिव्यांग निवृत्ती वेतन" },
-      "name": { "en": "Indira Gandhi / State Disability Pension", "mr": "इंदिरा गांधी / राज्य दिव्यांग निवृत्ती वेतन" },
+      "short": {
+        "en": "Divyang Pension",
+        "mr": "दिव्यांग निवृत्ती वेतन"
+      },
+      "name": {
+        "en": "Indira Gandhi / State Disability Pension",
+        "mr": "इंदिरा गांधी / राज्य दिव्यांग निवृत्ती वेतन"
+      },
       "summary": {
         "en": "Monthly pension for persons with disability from low-income families.",
         "mr": "कमी उत्पन्न कुटुंबातील दिव्यांग व्यक्तींना दर महिना निवृत्ती वेतन."
       },
       "benefitType": "recurring",
-      "benefit": { "en": "₹1,500 every month", "mr": "दर महिना ₹१,५००" },
+      "benefit": {
+        "en": "₹1,500 every month",
+        "mr": "दर महिना ₹१,५००"
+      },
       "annualValueINR": 18000,
       "applicationDeadline": null,
       "applicationMode": "offline",
-      "documentsRequired": ["disabilityCertificate", "incomeCertificate", "bankAccount"],
+      "documentsRequired": [
+        "disabilityCertificate",
+        "incomeCertificate",
+        "bankAccount"
+      ],
       "applySteps": {
-        "en": ["Get a disability certificate (40%+) and income certificate", "Apply at your Tehsil / Setu centre", "Link your bank account and track approval"],
-        "mr": ["दिव्यांग प्रमाणपत्र (४०%+) व उत्पन्न दाखला मिळवा", "तहसील / सेतू केंद्रावर अर्ज करा", "बँक खातं जोडा व मंजुरी तपासा"]
+        "en": [
+          "Get a disability certificate (40%+) and income certificate",
+          "Apply at your Tehsil / Setu centre",
+          "Link your bank account and track approval"
+        ],
+        "mr": [
+          "दिव्यांग प्रमाणपत्र (४०%+) व उत्पन्न दाखला मिळवा",
+          "तहसील / सेतू केंद्रावर अर्ज करा",
+          "बँक खातं जोडा व मंजुरी तपासा"
+        ]
       },
       "eligibility": {
-        "incomeBand": ["below21k"],
-        "situations": ["disability"]
+        "incomeBand": [
+          "below21k"
+        ],
+        "situations": [
+          "disability"
+        ]
       },
-      "department": { "en": "Special Assistance, Govt. of Maharashtra", "mr": "विशेष सहाय्य, महाराष्ट्र शासन" },
+      "department": {
+        "en": "Special Assistance, Govt. of Maharashtra",
+        "mr": "विशेष सहाय्य, महाराष्ट्र शासन"
+      },
       "helpline": null,
       "officialUrl": "https://aaplesarkar.mahaonline.gov.in",
       "sourceNote": {
         "en": "Indicative figures from the app's first content build — confirm on aaplesarkar.mahaonline.gov.in.",
         "mr": "पहिल्या आवृत्तीतील अंदाजे आकडे — aaplesarkar.mahaonline.gov.in वर खात्री करा."
       },
-      "tags": ["cash", "monthly", "pension", "disability"]
+      "tags": [
+        "cash",
+        "monthly",
+        "pension",
+        "disability"
+      ]
+    },
+    {
+      "id": "adip_aids",
+      "category": "disability",
+      "chipColor": "blue",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Assistive devices",
+        "mr": "सहाय्यक साधनं"
+      },
+      "name": {
+        "en": "ADIP — Assistance to Disabled Persons for Purchase of Aids and Appliances",
+        "mr": "एडीआयपी — दिव्यांगांना सहाय्यक साधनं पुरवण्याची योजना"
+      },
+      "summary": {
+        "en": "Free or subsidised aids — a wheelchair, hearing aid, crutches or an artificial limb.",
+        "mr": "मोफत किंवा सवलतीत साधनं — व्हीलचेअर, श्रवणयंत्र, कुबड्या किंवा कृत्रिम अवयव."
+      },
+      "benefitType": "oneTime",
+      "benefit": {
+        "en": "An aid or appliance, free or subsidised",
+        "mr": "साधन मोफत किंवा सवलतीत"
+      },
+      "oneTimeValueINR": 10000,
+      "applicationDeadline": null,
+      "applicationMode": "offline",
+      "documentsRequired": [
+        "aadhaar",
+        "disabilityCertificate",
+        "incomeCertificate"
+      ],
+      "applySteps": {
+        "en": [
+          "Get a disability certificate and UDID card",
+          "Attend an ADIP assessment camp, or apply through ALIMCO",
+          "The aid is handed over at the distribution camp"
+        ],
+        "mr": [
+          "दिव्यांग प्रमाणपत्र व यूडीआयडी कार्ड मिळवा",
+          "एडीआयपी तपासणी शिबिरात जा किंवा अलिमकोमार्फत अर्ज करा",
+          "वाटप शिबिरात साधन दिलं जातं"
+        ]
+      },
+      "eligibility": {
+        "situations": [
+          "disability"
+        ],
+        "incomeBand": [
+          "below21k",
+          "21kTo2_5L"
+        ]
+      },
+      "department": {
+        "en": "Dept of Empowerment of Persons with Disabilities, Govt. of India",
+        "mr": "दिव्यांगजन सक्षमीकरण विभाग, भारत सरकार"
+      },
+      "helpline": null,
+      "officialUrl": "https://disabilityaffairs.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on disabilityaffairs.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी disabilityaffairs.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "disability",
+        "in-kind"
+      ]
+    },
+    {
+      "id": "niramaya_insurance",
+      "category": "disability",
+      "chipColor": "sage",
+      "status": "active",
+      "lastVerified": null,
+      "short": {
+        "en": "Niramaya health cover",
+        "mr": "निरामय आरोग्य विमा"
+      },
+      "name": {
+        "en": "Niramaya Health Insurance Scheme",
+        "mr": "निरामय आरोग्य विमा योजना"
+      },
+      "summary": {
+        "en": "Health insurance for people with autism, cerebral palsy, intellectual disability or multiple disabilities.",
+        "mr": "स्वमग्नता, मेंदूचा पक्षाघात, बौद्धिक अक्षमता किंवा बहुविध दिव्यांगत्व असलेल्यांसाठी आरोग्य विमा."
+      },
+      "benefitType": "cover",
+      "benefit": {
+        "en": "Health cover for the year",
+        "mr": "वर्षभरासाठी आरोग्य कवच"
+      },
+      "coverValueINR": 100000,
+      "applicationDeadline": null,
+      "applicationMode": "both",
+      "documentsRequired": [
+        "aadhaar",
+        "disabilityCertificate"
+      ],
+      "applySteps": {
+        "en": [
+          "Register with a National Trust registered organisation",
+          "Apply for Niramaya with the disability certificate",
+          "Use the card at a hospital and claim reimbursement"
+        ],
+        "mr": [
+          "राष्ट्रीय न्यासाकडे नोंदणीकृत संस्थेमार्फत नोंदणी करा",
+          "दिव्यांग प्रमाणपत्रासह निरामयसाठी अर्ज करा",
+          "रुग्णालयात कार्ड वापरा व परतावा मागा"
+        ]
+      },
+      "eligibility": {
+        "situations": [
+          "disability"
+        ]
+      },
+      "department": {
+        "en": "National Trust, Govt. of India",
+        "mr": "राष्ट्रीय न्यास, भारत सरकार"
+      },
+      "helpline": null,
+      "officialUrl": "https://thenationaltrust.gov.in",
+      "sourceNote": {
+        "en": "Indicative details from the app’s content build — amounts and limits change with each budget, so confirm on thenationaltrust.gov.in before you apply.",
+        "mr": "अॅपच्या आवृत्तीतील अंदाजे माहिती — रक्कम व मर्यादा दर अर्थसंकल्पानुसार बदलतात, अर्ज करण्यापूर्वी thenationaltrust.gov.in वर खात्री करा."
+      },
+      "tags": [
+        "health",
+        "disability",
+        "insurance"
+      ]
     }
   ]
 }

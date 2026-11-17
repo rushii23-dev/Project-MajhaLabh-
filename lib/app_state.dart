@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle, AssetManifest;
+import 'auth.dart';
 import 'models.dart';
 import 'store.dart';
 
@@ -36,7 +37,11 @@ class AppState extends ChangeNotifier {
   }
   final Store _store;
 
-  String lang = 'mr';
+  /// The app opens in English and offers Marathi in Settings and on the
+  /// profile screen. Marathi is still a first-class language — every string
+  /// exists in both and the validator fails the build on a missing one — but
+  /// the first screen no longer asks a question before it has said anything.
+  String lang = 'en';
   bool hasSeenIntro = false;
 
   /// A phone in a household often serves the whole family, so there is always
@@ -194,6 +199,10 @@ class AppState extends ChangeNotifier {
     if (saved['hasSeenIntro'] is bool) {
       hasSeenIntro = saved['hasSeenIntro'] as bool;
     }
+    // A signed-in Google account is a courtesy — a name and a face on a shared
+    // family phone — never a gate. A missing or malformed entry simply means
+    // nobody is signed in, which the whole app already copes with.
+    auth.restore(GoogleAccount.fromJson(saved['account']));
     final storedProfiles = (saved['profiles'] as List?) ?? const [];
     if (storedProfiles.isNotEmpty) {
       profiles.clear();
@@ -216,9 +225,19 @@ class AppState extends ChangeNotifier {
   Future<void> _persist() => _lastWrite = _store.write({
         'lang': lang,
         'hasSeenIntro': hasSeenIntro,
+        'account': auth.account?.toJson(),
         'activeProfileId': activeProfileId,
         'profiles': profiles.map((p) => p.toJson()).toList(),
       });
+
+  /// Writes the signed-in account to disk after [Auth] has changed it.
+  ///
+  /// [Auth] deliberately knows nothing about storage — it is about Google, not
+  /// about this app's blob — so the screen that signs in or out calls this.
+  void rememberAccount() {
+    _persist();
+    notifyListeners();
+  }
 
   void setLang(String l) {
     lang = l;
@@ -283,6 +302,9 @@ class AppState extends ChangeNotifier {
     _seedFirstProfile();
     eligible = [];
     hasSeenIntro = false;
+    // "Delete all my data" means the account too: the name and picture are the
+    // only personal data the app ever took from outside the phone.
+    auth.restore(null);
     notifyListeners();
   }
 

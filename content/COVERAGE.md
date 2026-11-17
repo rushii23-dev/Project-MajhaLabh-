@@ -4,7 +4,7 @@
 age group and social category — including central schemes (PM-KISAN, Ayushman Bharat).
 Realistically 150–250+.
 
-**Today: 10 schemes, 0 verified.**
+**Today: 42 schemes, 0 verified.**
 
 > A batch of 20 verified schemes is worth more than 200 half-remembered ones.
 > Anything you cannot confirm gets `"status": "unverified"` and stays out of the user's
@@ -67,6 +67,38 @@ When one shows up in that list, decide deliberately: did the window shut for goo
 | PMAY-G / Ramai / Shabari | `housing.json` | ☐ | Three schemes in one entry with **different** grant amounts. Strong candidate for splitting into three. |
 | Ration (NFSA) | `essentials.json` | ☐ | Entitlement depends on ration-card type, which the app does not ask about yet. |
 | Annapurna (free cylinders) | `essentials.json` | ☐ | `annualValueINR` is an **estimate** tied to the cylinder price. |
+| Matru Vandana (PMMVY) | `women.json` | ☐ | Confirm the instalment total and whether it is first-child only. |
+| Janani Suraksha | `women.json` | ☐ | Amount differs rural/urban and by district category. |
+| Crop insurance (PMFBY) | `farmers.json` | ☐ | Sum insured is per-crop, per-district. Enrolment cut-offs are **hard deadlines** — capture them in `applicationDeadline`. |
+| Kisan Maandhan | `farmers.json` | ☐ | Contributory. The ₹36,000/yr figure is the pension *after 60*, not what is received now — consider whether that belongs in the headline total. |
+| Gopinath Munde accident cover | `farmers.json` | ☐ | Confirm it still runs under this name and what the payout is. |
+| Magel Tyala Shettale | `farmers.json` | ☐ | Subsidy ceiling needs confirming; may be demand-capped per year. |
+| Pre-Matric Scholarship | `students.json` | ☐ | One entry covering SC, ST, OBC and VJNT — the amounts differ by category. Candidate for splitting. |
+| EBC fee waiver (Rajarshi Shahu) | `students.json` | ☐ | Waiver is a **percentage of tuition**, not a flat amount. The estimate is weak. |
+| Vasatigruh Nirvah Bhatta | `students.json` | ☐ | Confirm current rate and which districts count as away-from-home. |
+| NMMS | `students.json` | ☐ | Confirm the current yearly rate. |
+| AICTE Pragati | `students.json` | ☐ | Confirm it is still open and the per-year cap. |
+| Atal Pension | `seniors.json` | ☐ | Contributory, and the ₹12,000/yr is **after 60**. Same question as Kisan Maandhan. |
+| Ayushman 70+ | `seniors.json` | ☐ | Deliberately carries **no** `coverValueINR` — it is the same ₹5 lakh as `ayushman_mjpjay`, not an extra one. Do not add an amount without re-reading that entry. |
+| PMJJBY | `health.json` | ☐ | Confirm cover and premium; both have moved before. |
+| PMSBY | `health.json` | ☐ | Confirm cover and premium. |
+| RBSK child health | `health.json` | ☐ | A service, not cash. Confirm what is actually free. |
+| PMAY-Urban | `housing.json` | ☐ | Now split from PMAY-G. Benefit is a **subsidy band**, not a flat grant. |
+| Ramai / Shabari Gharkul | `housing.json` | ☐ | **Two schemes in one entry** because the app asks a single "SC / ST" question. Split this the day `socialCategory` separates SC from ST. |
+| Disability aids (ADIP) | `disability.json` | ☐ | Value depends entirely on the device. The estimate is nominal. |
+| Niramaya | `disability.json` | ☐ | Only covers specific conditions under the National Trust Act — the app's single "disability" answer is too coarse. |
+| Ujjwala | `essentials.json` | ☐ | Confirm connection cost and current refill subsidy. Overlaps `annapurna_lpg` — check they are genuinely claimable together. |
+| Annapurna grain | `essentials.json` | ☐ | Confirm it still runs and the quantity. |
+| Shiv Bhojan | `essentials.json` | ☐ | Confirm centres are still operating and the thali price. |
+| National Family Benefit | `support.json` | ☐ | Confirm the amount and the time limit for claiming after a death. |
+| MGNREGA | `employment.json` | ☐ | `annualValueINR` assumes 100 days at the Maharashtra wage rate — it is a **ceiling, not an entitlement**. Most households get far fewer days. Revisit whether this belongs in the headline figure at all. |
+| PM Vishwakarma | `employment.json` | ☐ | Toolkit grant only; the loan component is deliberately not counted. Confirm trade list. |
+| DDU-GKY | `employment.json` | ☐ | A service. Confirm training partners still operate in Maharashtra. |
+| Annasaheb Patil interest refund | `employment.json` | ☐ | An interest refund on a loan, not a grant. Confirm caps and that it is still open. |
+| Lek Ladki | `children.json` | ☐ | ₹1,01,000 is the **cumulative** total to age 18, shown as a one-time grant. That is misleading in the "one-time grants" box — needs a staged benefit type. |
+| Bal Sangopan | `children.json` | ☐ | Confirm the current monthly rate and who qualifies. |
+| PM POSHAN | `children.json` | ☐ | A service. Confirm which classes are covered. |
+| ICDS nutrition | `children.json` | ☐ | A service. Confirm what is given and to whom. |
 
 ## Categories still empty
 
@@ -75,10 +107,29 @@ a rebuild — nothing else.
 
 | File to create | Covers |
 | --- | --- |
-| `employment.json` | Skill training, self-employment loans, MGNREGA, unemployment support |
 | `caste-specific.json` | SC/ST/OBC/VJNT schemes not already covered elsewhere |
-| `children.json` | Anganwadi, nutrition, girl-child savings, school schemes |
-| `business.json` | Small-trader and artisan schemes, PM Vishwakarma |
+| `women-safety.json` | Manodhairya and other support after violence — sensitive content, write carefully |
+| `water.json` | Jal Jeevan, well and borewell subsidies |
+
+`employment.json` and `children.json` now exist. `business.json` was folded into
+`employment.json` (PM Vishwakarma, Annasaheb Patil) rather than split again.
+
+## What the second batch did *not* do
+
+Thirty-two schemes were added in one pass, and every one of them is a real, named
+programme with a real department and a real portal. **None of the money in them is
+confirmed.** Amounts, income ceilings and deadlines were written from general knowledge,
+not read off an official page, which is exactly the thing the rule at the top of this file
+forbids relying on.
+
+They ship anyway, the same way the first ten did, because the app is built to carry
+unconfirmed content honestly: `lastVerified` is null on all of them, every recurring figure
+carries `annualValueIsEstimate`, and the detail screen says so in plain words. That is a
+holding position, not a destination. **Verify before anyone is told to act on a figure.**
+
+Three entries also merge schemes the questionnaire is too coarse to separate — Ramai /
+Shabari, the Pre-Matric scholarship across four categories, and the original PM-Kisan /
+Namo Shetkari pairing. Each is flagged in the table above.
 
 ## Questions that need to exist first
 

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#23201A"/><stop offset="100%" stop-color="#121009"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F3C04F" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F3C04F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#E8803F"/>
+      <stop offset="55%" stop-color="#F3B14F"/>
+      <stop offset="100%" stop-color="#FBE7A8"/>
+    </linearGradient>
+    <clipPath id="squircle">
+      <rect x="0" y="0" width="200" height="200" rx="46" ry="46"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <rect width="200" height="200" fill="url(#sky)"/>
+    <circle cx="100" cy="108" r="78" fill="url(#glow)"/>
+
+    <g stroke="#F3C04F" stroke-width="8" stroke-linecap="round">
+      <line x1="100" y1="38" x2="100" y2="20"/>
+      <line x1="54"  y1="51" x2="44"  y2="36"/>
+      <line x1="146" y1="51" x2="156" y2="36"/>
+      <line x1="31"  y1="88" x2="14"  y2="82"/>
+      <line x1="169" y1="88" x2="186" y2="82"/>
+    </g>
+
+    <circle cx="100" cy="104" r="46" fill="url(#sun)"/>
+    <text x="100" y="125" text-anchor="middle"
+          font-family="Nirmala UI, Segoe UI, sans-serif"
+          font-size="60" font-weight="700" fill="#17150F">&#8377;</text>
+
+    <rect x="0" y="134" width="200" height="66" fill="#121009"/>
+    <path d="M-4 150 C 50 132, 150 132, 204 150 L204 200 L-4 200 Z" fill="#4E6B32"/>
+    <path d="M-4 168 C 60 150, 140 150, 204 168 L204 200 L-4 200 Z" fill="#6E8B3D"/>
+  </g>
+</svg>
