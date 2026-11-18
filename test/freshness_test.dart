@@ -289,7 +289,7 @@ void main() {
 
       expect(tester.takeException(), isNull,
           reason: 'the reveal screen overflowed at 200% text scale');
-      expect(find.textContaining('have not been checked against the official'),
+      expect(find.textContaining('not yet verified'),
           findsOneWidget);
     });
 

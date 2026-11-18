@@ -7,7 +7,6 @@ import '../auth.dart';
 import '../logo.dart';
 import '../motion.dart';
 import '../theme.dart';
-import '../widgets.dart';
 import 'details_screen.dart';
 
 /// The first screen, and now the only one before the questions.
@@ -148,105 +147,43 @@ class _WelcomeScreenState extends State<WelcomeScreen>
       animation: Listenable.merge([app, auth]),
       builder: (context, _) => Scaffold(
         backgroundColor: c.screen,
-        body: LayoutBuilder(
-          builder: (context, box) {
-            // The sky takes most of the screen, leaving the ground just enough
-            // for the two buttons and the lines under them. Sized generously
-            // on purpose: anything less and a band of bare sand opens up
-            // between the mark and the buttons, which reads as a gap rather
-            // than as space.
-            final skyHeight = (box.maxHeight * 0.53).clamp(280.0, 500.0);
-            // The ground fills whatever is left, so the buttons sit on the
-            // bottom edge on a tall phone. Expressed as a minimum rather than
-            // an Expanded: this whole page scrolls, so its height is unbounded
-            // and nothing here may try to fill infinity.
-            final groundMin = (box.maxHeight - skyHeight).clamp(0.0, 2000.0);
-            return SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _Sky(height: skyHeight, entry: _entry, index: _tagline),
-                  SafeArea(top: false, child: _ground(context, groundMin)),
-                ],
-              ),
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  Widget _ground(BuildContext context, double minHeight) {
-    final c = AppColors.of(context);
-    return PagePad(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: minHeight),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        // One fixed page. Nothing here scrolls: the brand takes whatever
+        // height is left above the buttons and scales itself down to fit,
+        // so a short phone gets a smaller logo rather than a scroll bar.
+        body: Stack(
           children: [
-            const SizedBox(height: 16),
-            _Rise(
-              entry: _entry,
-              start: 0.45,
-              child: _GoogleButton(busy: auth.busy, onTap: _google),
+            Positioned.fill(
+              child: CustomPaint(painter: _DawnPainter(ground: c.screen)),
             ),
-            if (_note != null) ...[
-              const SizedBox(height: 10),
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  _note!,
-                  textAlign: TextAlign.center,
-                  style: AppText.label(context, color: c.coralDeep),
-                ),
-              ),
-            ],
-            const SizedBox(height: 10),
-            _Rise(
-              entry: _entry,
-              start: 0.55,
-              child: _SecondaryButton(
-                label: app.t(
-                  'Continue without an account',
-                  'खात्याशिवाय पुढे जा',
-                ),
-                onTap: _enter,
-              ),
-            ),
-            const SizedBox(height: 18),
-            _Rise(
-              entry: _entry,
-              start: 0.66,
-              child: Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  _TrustChip(
-                    icon: Icons.lock_outline,
-                    label: app.t(
-                        'Nothing leaves this phone', 'काहीही हा फोन सोडत नाही'),
+            SafeArea(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 440),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
+                    // The one exception: with the system text size turned
+                    // far up, the buttons alone are taller than a small
+                    // phone, and a page that scrolls beats buttons that are
+                    // cut off.
+                    child: MediaQuery.textScalerOf(context).scale(10) > 14
+                        ? SingleChildScrollView(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                SizedBox(height: 240, child: _brand(context)),
+                                _actions(context),
+                              ],
+                            ),
+                          )
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(child: _brand(context)),
+                              _actions(context),
+                            ],
+                          ),
                   ),
-                  _TrustChip(
-                    icon: Icons.wifi_off_outlined,
-                    label: app.t('Works offline', 'ऑफलाइन चालतं'),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 14),
-            _Rise(
-              entry: _entry,
-              start: 0.72,
-              child: Text(
-                app.t(
-                  'Signing in only puts your name on your answers. It is never required.',
-                  'साइन इन केल्याने फक्त तुमचं नाव तुमच्या उत्तरांवर येतं. ते कधीच आवश्यक नाही.',
                 ),
-                textAlign: TextAlign.center,
-                style: AppText.micro(context),
               ),
             ),
           ],
@@ -254,63 +191,35 @@ class _WelcomeScreenState extends State<WelcomeScreen>
       ),
     );
   }
-}
 
-/// The dawn behind the mark: a warm gradient, a soft glow, and one curve that
-/// hands the screen over to the sand below.
-///
-/// There are deliberately no hills here. The logo already carries a sun over
-/// two furrows; repeating them in the background would make the mark compete
-/// with its own setting.
-class _Sky extends StatelessWidget {
-  final double height;
-  final AnimationController entry;
-  final int index;
-
-  const _Sky({required this.height, required this.entry, required this.index});
-
-  @override
-  Widget build(BuildContext context) {
+  /// Logo, name and the rotating line, centred in the space above the
+  /// buttons and shrunk as a unit if that space is short.
+  Widget _brand(BuildContext context) {
     final c = AppColors.of(context);
-    final (en, mr) = _taglines[index];
-
-    // A minimum rather than a fixed height: at 200% system text the name and
-    // the tagline need more room than any fixed sky would give them, and the
-    // page scrolls, so the sky is free to grow instead of clipping them.
-    return ConstrainedBox(
-      // minWidth as well as minHeight: a Stack takes its size from its largest
-      // non-positioned child, and the mark is narrower than the screen —
-      // without this the dawn would be painted in a column down the middle
-      // instead of edge to edge.
-      constraints: BoxConstraints(minHeight: height, minWidth: double.infinity),
-      child: Stack(
-        // Centres the mark in whatever height the sky ends up with. Laid out
-        // as a stack rather than a column with the toggle above it, so the
-        // toggle can sit in its corner without shifting the mark off centre.
-        alignment: Alignment.center,
-        children: [
-          Positioned.fill(
-            child: CustomPaint(painter: _DawnPainter(ground: c.screen)),
-          ),
-          SafeArea(
-            bottom: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 32, 24, 40),
+    final (en, mr) = _taglines[_tagline];
+    return LayoutBuilder(
+      builder: (context, box) {
+        final logo = (box.maxHeight * 0.36).clamp(84.0, 150.0);
+        return Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SizedBox(
+              width: box.maxWidth,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   AnimatedBuilder(
-                    animation: entry,
+                    animation: _entry,
                     builder: (context, _) => MajhaLabhLogo(
-                      (height * 0.30).clamp(96.0, 140.0),
+                      logo,
                       riseProgress: Curves.easeOutCubic.transform(
-                        (entry.value / 0.55).clamp(0.0, 1.0),
+                        (_entry.value / 0.55).clamp(0.0, 1.0),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 22),
                   _Rise(
-                    entry: entry,
+                    entry: _entry,
                     start: 0.28,
                     child: const MajhaLabhWordmark(
                       markSize: 52,
@@ -320,15 +229,19 @@ class _Sky extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
                   _Rise(
-                    entry: entry,
+                    entry: _entry,
                     start: 0.36,
-                    child: AnimatedSwitcher(
-                      duration: Motion.duration(context, Motion.slow),
-                      child: Text(
-                        app.t(en, mr),
-                        key: ValueKey(index),
-                        textAlign: TextAlign.center,
-                        style: AppText.serif(context, size: 18, color: c.ink2),
+                    child: SizedBox(
+                      height: 52,
+                      child: AnimatedSwitcher(
+                        duration: Motion.duration(context, Motion.slow),
+                        child: Text(
+                          app.t(en, mr),
+                          key: ValueKey(_tagline),
+                          textAlign: TextAlign.center,
+                          style:
+                              AppText.serif(context, size: 19, color: c.ink2),
+                        ),
                       ),
                     ),
                   ),
@@ -336,21 +249,89 @@ class _Sky extends StatelessWidget {
               ),
             ),
           ),
+        );
+      },
+    );
+  }
+
+  /// The two doors and the one line of reassurance under them.
+  Widget _actions(BuildContext context) {
+    final c = AppColors.of(context);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Rise(
+          entry: _entry,
+          start: 0.45,
+          child: _GoogleButton(busy: auth.busy, onTap: _google),
+        ),
+        if (_note != null) ...[
+          const SizedBox(height: 8),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              _note!,
+              textAlign: TextAlign.center,
+              style: AppText.micro(context, color: c.coralDeep),
+            ),
+          ),
         ],
-      ),
+        const SizedBox(height: 12),
+        _Rise(
+          entry: _entry,
+          start: 0.55,
+          child: _SecondaryButton(
+            label: app.t('Continue without an account', 'खात्याशिवाय पुढे जा'),
+            onTap: _enter,
+          ),
+        ),
+        const SizedBox(height: 18),
+        _Rise(
+          entry: _entry,
+          start: 0.66,
+          child: Column(
+            children: [
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 16,
+                runSpacing: 4,
+                children: [
+                  _TrustItem(
+                    icon: Icons.lock_outline,
+                    label: app.t(
+                        'Nothing leaves this phone', 'काहीही हा फोन सोडत नाही'),
+                  ),
+                  _TrustItem(
+                    icon: Icons.wifi_off_outlined,
+                    label: app.t('Works offline', 'ऑफलाइन चालतं'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                app.t('Signing in is never required.',
+                    'साइन इन कधीच आवश्यक नाही.'),
+                textAlign: TextAlign.center,
+                style: AppText.micro(context),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
 
+/// A soft dawn over the whole page: cream at the top, warming towards the
+/// sand at the bottom, with a glow gathered behind the mark.
 class _DawnPainter extends CustomPainter {
-  /// The surface the screen continues in below, so the closing curve matches it
-  /// exactly instead of being a near-miss that shows as a seam.
+  /// The surface the page settles into at the bottom edge.
   final Color ground;
   const _DawnPainter({required this.ground});
 
-  static const _top = Color(0xFFF9F6EF);
-  static const _mid = Color(0xFFF6E4C2);
-  static const _low = Color(0xFFEFCB93);
+  static const _top = Color(0xFFFBF8F2);
+  static const _mid = Color(0xFFF6E7CB);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -358,47 +339,27 @@ class _DawnPainter extends CustomPainter {
     canvas.drawRect(
       rect,
       Paint()
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [_top, _mid, _low],
-          stops: [0, 0.58, 1],
+          colors: [_top, _mid, ground],
+          stops: const [0, 0.5, 1],
         ).createShader(rect),
     );
 
-    // Warmth gathering behind the mark, so the gradient does not read as a flat
-    // band of colour.
-    final glowCentre = Offset(size.width / 2, size.height * 0.42);
+    final glowCentre = Offset(size.width / 2, size.height * 0.32);
+    final r = size.shortestSide * 0.7;
     canvas.drawCircle(
       glowCentre,
-      size.width * 0.62,
+      r,
       Paint()
         ..shader = RadialGradient(
           colors: [
-            const Color(0xFFFFE6B4).withValues(alpha: 0.75),
-            const Color(0xFFFFE6B4).withValues(alpha: 0),
+            const Color(0xFFFFE2A8).withValues(alpha: 0.7),
+            const Color(0xFFFFE2A8).withValues(alpha: 0),
           ],
-        ).createShader(
-          Rect.fromCircle(center: glowCentre, radius: size.width * 0.62),
-        ),
+        ).createShader(Rect.fromCircle(center: glowCentre, radius: r)),
     );
-
-    // One shallow curve closing the sky. Shallow on purpose: a deep arc would
-    // read as a hill and start a landscape the mark has already drawn.
-    final hand = Path()
-      ..moveTo(0, size.height)
-      ..lineTo(0, size.height - 26)
-      ..cubicTo(
-        size.width * 0.3,
-        size.height - 52,
-        size.width * 0.7,
-        size.height - 52,
-        size.width,
-        size.height - 26,
-      )
-      ..lineTo(size.width, size.height)
-      ..close();
-    canvas.drawPath(hand, Paint()..color = ground);
   }
 
   @override
@@ -515,31 +476,21 @@ class _SecondaryButton extends StatelessWidget {
   }
 }
 
-class _TrustChip extends StatelessWidget {
+class _TrustItem extends StatelessWidget {
   final IconData icon;
   final String label;
-  const _TrustChip({required this.icon, required this.label});
+  const _TrustItem({required this.icon, required this.label});
 
   @override
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-      decoration: BoxDecoration(
-        color: c.card,
-        borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: c.line),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 15, color: c.sageDeep),
-          const SizedBox(width: 6),
-          // Flexible, not a bare Text: at 200% system text one chip is wider
-          // than a 360px phone, and it has to wrap rather than overflow.
-          Flexible(child: Text(label, style: AppText.label(context))),
-        ],
-      ),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 14, color: c.sageDeep),
+        const SizedBox(width: 5),
+        Flexible(child: Text(label, style: AppText.label(context))),
+      ],
     );
   }
 }

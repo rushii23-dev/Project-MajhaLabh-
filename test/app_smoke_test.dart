@@ -158,8 +158,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
   }
 
-  /// Lets the reveal finish and deliver the hub.
+  /// Lets the reveal finish, then takes the way on to the hub. The reveal no
+  /// longer leaves by itself: the figure stays until the person moves on.
   Future<void> reachHome(WidgetTester tester) async {
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('See my schemes'));
     await tester.pumpAndSettle();
   }
 

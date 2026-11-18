@@ -385,8 +385,9 @@ class SchemeCard extends StatelessWidget {
                                 // honest one.
                                 if (showEligible && !expired)
                                   Pill(
-                                    label: app.t('✓ You qualify',
-                                        '✓ तुम्ही पात्र'),
+                                    label: app.t(
+                                        'You qualify', 'तुम्ही पात्र'),
+                                    icon: Icons.check_circle_rounded,
                                     fg: c.onGood,
                                     bg: c.good,
                                   ),
@@ -455,7 +456,8 @@ class SchemeCard extends StatelessWidget {
                       // is wider than the space left beside a Marathi scheme
                       // name, and the figure scaling down is the right loss —
                       // it stays readable and stays in its column.
-                      Flexible(
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 120),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
